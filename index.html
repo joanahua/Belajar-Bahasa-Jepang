@@ -14,6 +14,7 @@
       --accent: #38bdf8;
       --accent-2: #22c55e;
       --warn: #f59e0b;
+      --danger: #ef4444;
       --border: #273549;
     }
 
@@ -28,11 +29,47 @@
       color: var(--text);
       padding: 16px;
       line-height: 1.5;
+      overflow-x: hidden;
     }
 
     .wrap {
       max-width: 860px;
       margin: 0 auto;
+      position: relative;
+    }
+
+    .top-bgm-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+    }
+
+    .bgm-info {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .bgm-info strong {
+      color: var(--accent);
+    }
+
+    .bgm-controls {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .bgm-btn {
+      width: auto;
+      padding: 7px 12px;
+      font-size: 13px;
     }
 
     .card {
@@ -41,13 +78,14 @@
       border-radius: 14px;
       padding: 18px;
       margin-bottom: 16px;
+      transition: transform 0.2s ease, box-shadow 0.25s ease, border-color 0.25s ease;
     }
 
     .subcard {
       background: var(--card-2);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 14px;
+      padding: 16px;
       margin-top: 14px;
     }
 
@@ -84,11 +122,15 @@
       color: #062538;
       font-weight: 700;
       border: none;
-      transition: opacity 0.15s ease;
+      transition: transform 0.12s ease, opacity 0.15s ease;
     }
 
     button:hover {
-      opacity: 0.92;
+      opacity: 0.94;
+    }
+
+    button:active {
+      transform: scale(0.98);
     }
 
     button.secondary {
@@ -139,45 +181,105 @@
       color: var(--warn);
     }
 
+    .soal-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .soal-badge {
+      font-size: 12px;
+      color: var(--accent);
+      font-weight: 700;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
     .kalimat-box {
       background: var(--bg);
       border: 1px dashed #3b4d68;
-      border-radius: 10px;
-      padding: 14px;
-      margin: 12px 0;
-      font-size: 18px;
-    }
-
-    .soal-meta {
-      font-size: 12px;
-      color: var(--accent);
-      margin-bottom: 6px;
-      font-weight: 600;
-    }
-
-    .soal-arti {
-      font-size: 14px;
-      color: var(--muted);
-      margin-top: 8px;
+      border-radius: 12px;
+      padding: 20px 16px;
+      margin: 12px 0 16px;
+      font-size: 24px;
+      text-align: center;
     }
 
     .opsi-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-      gap: 8px;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
       margin-top: 10px;
     }
 
     .opsi-btn {
       font-size: 14px;
-      padding: 9px 10px;
+      padding: 11px 12px;
     }
 
-    .feedback-soal {
-      margin-top: 8px;
-      font-size: 13px;
-      color: var(--accent-2);
-      min-height: 18px;
+    .efek-box {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      border: 1px solid transparent;
+    }
+
+    .efek-heboh {
+      background: rgba(34, 197, 94, 0.18);
+      border-color: #22c55e;
+      color: #86efac;
+      animation: hebohPop 0.65s ease;
+      box-shadow: 0 0 24px rgba(34, 197, 94, 0.35);
+    }
+
+    .efek-sedih {
+      background: rgba(239, 68, 68, 0.15);
+      border-color: #ef4444;
+      color: #fca5a5;
+      animation: sedihGoyang 0.55s ease;
+    }
+
+    @keyframes hebohPop {
+      0% { transform: scale(0.92) rotate(-1.5deg); }
+      35% { transform: scale(1.05) rotate(1.5deg); }
+      70% { transform: scale(0.99) rotate(-1deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+
+    @keyframes sedihGoyang {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-7px); }
+      40% { transform: translateX(7px); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(5px); }
+    }
+
+    .confetti-piece {
+      position: fixed;
+      top: -12px;
+      width: 10px;
+      height: 14px;
+      z-index: 9999;
+      pointer-events: none;
+      border-radius: 2px;
+      animation: jatuhConfetti 1.35s linear forwards;
+    }
+
+    @keyframes jatuhConfetti {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(100vh) rotate(540deg); opacity: 0; }
     }
 
     ruby rt {
@@ -216,11 +318,28 @@
 </head>
 <body>
   <div class="wrap">
+    <!-- BAR BACKSOUND OST NARUTO ASLI -->
+    <div class="top-bgm-bar">
+      <div class="bgm-info">
+        BGM: <strong>Naruto OST — Blue Bird / Sadness and Sorrow (Original Audio)</strong>
+      </div>
+      <div class="bgm-controls">
+        <select id="select-ost" class="bgm-btn" style="padding:7px 10px;">
+          <option value="bluebird">OST 1: Blue Bird (Semangat)</option>
+          <option value="haruka">OST 2: Haruka Kanata (Enerjik)</option>
+          <option value="sadness">OST 3: Sadness and Sorrow (Syok/Sedih)</option>
+        </select>
+        <button id="btn-toggle-bgm" class="bgm-btn" type="button">Putar BGM</button>
+      </div>
+    </div>
+
+    <audio id="naruto-audio" loop preload="auto"></audio>
+
     <!-- HALAMAN 1: PROFIL & TUJUAN -->
     <section id="page-profil" class="card">
       <h1>にほんごを べんきょうしましょう — Irodori A1</h1>
       <p class="muted">
-        Latihan untuk beginner N5. Isi data singkat dulu yuk sebelum mulai latihan Bab 1 sampai Bab 18 (Irodori A1), がんばってください。
+        Latihan untuk beginner N5. Isi data singkat dulu lalu klik Mulai untuk memilih Bab (1–18).
       </p>
 
       <label for="nama">Nama Panggilan</label>
@@ -237,8 +356,8 @@
       </select>
 
       <div class="grid-3">
-        <button id="btn-mulai" type="button">Mulai &amp; Terima Semangat</button>
-        <button id="btn-ke-bab" class="secondary" type="button">Lanjut ke Pilihan Bab (1–18)</button>
+        <button id="btn-mulai" type="button">Mulai &amp; Pilih Bab</button>
+        <button id="btn-ke-bab" class="secondary" type="button">Langsung Pilih Bab (1–18)</button>
         <button id="btn-ke-rekap" class="secondary" type="button">Lihat Skor Bab</button>
       </div>
 
@@ -246,53 +365,70 @@
       <div id="status-profil" class="status"></div>
     </section>
 
-    <!-- HALAMAN 2: PILIH BAB & LATIHAN -->
+    <!-- HALAMAN 2: PILIH BAB -->
     <section id="page-bab" class="card hidden">
       <div class="grid-2">
-        <button id="btn-furigana" class="secondary" type="button">Furigana: ON</button>
+        <button id="btn-kembali-profil" class="secondary" type="button">Kembali ke Profil</button>
         <button id="btn-lihat-skor-bab" class="secondary" type="button">Lihat Skor Tiap Bab</button>
       </div>
 
       <h2 style="margin-top:16px;">Pilih Bab (1–18)</h2>
-      <p class="muted">Klik angka bab untuk masuk.</p>
+      <p class="muted">Klik salah satu bab untuk masuk ke halaman pemilihan metode belajar.</p>
       <div id="bab-grid" class="bab-grid"></div>
+      <div id="status-bab" class="status"></div>
+    </section>
+
+    <!-- HALAMAN 3: PILIH METODE BELAJAR -->
+    <section id="page-metode" class="card hidden">
+      <div class="grid-2">
+        <button id="btn-kembali-ke-bab" class="secondary" type="button">Ganti Bab</button>
+        <button id="btn-furigana-metode" class="secondary" type="button">Furigana: ON</button>
+      </div>
+
+      <h2 id="judul-metode-bab" style="margin-top:16px;">Pilih Metode Belajar — Bab 1</h2>
+      <p class="muted">Pilih metode latihan untuk mulai mengerjakan soal (1 soal per halaman).</p>
+
+      <div class="grid-2" style="margin-top:12px;">
+        <button type="button" class="mode-btn secondary" data-mode="1. Pilihan Ganda">1. Pilihan Ganda</button>
+        <button type="button" class="mode-btn secondary" data-mode="2. Writing">2. Writing</button>
+        <button type="button" class="mode-btn secondary" data-mode="3. Listening">3. Listening</button>
+        <button type="button" class="mode-btn secondary" data-mode="4. Speaking (AI)">4. Speaking (AI)</button>
+      </div>
+    </section>
+
+    <!-- HALAMAN 4: LATIHAN SOAL (1 SOAL 1 HALAMAN) -->
+    <section id="page-soal" class="card hidden">
+      <div class="grid-3">
+        <button id="btn-ganti-metode" class="secondary" type="button">Ganti Metode</button>
+        <button id="btn-furigana-soal" class="secondary" type="button">Furigana: ON</button>
+        <button id="btn-reset-soal-bab" class="secondary" type="button">Reset Soal Bab Ini</button>
+      </div>
 
       <div class="subcard">
-        <h3 id="judul-bab">Bab 1</h3>
-        <div id="kalimat-contoh" class="kalimat-box">
-          <ruby>私<rt>わたし</rt></ruby>は <ruby>学生<rt>がくせい</rt></ruby>です。
+        <div class="soal-header-row">
+          <h3 id="judul-soal-bab" style="margin:0;">Bab 1</h3>
+          <span id="info-sisa-soal" class="soal-badge">Soal 1</span>
         </div>
-        <div id="opsi-soal" class="opsi-grid"></div>
-        <div id="feedback-soal" class="feedback-soal"></div>
-        <button id="btn-acak-soal" class="secondary" type="button" style="margin-top:8px;">
-          Acak Soal Lagi
-        </button>
 
-        <label>Mode Latihan</label>
-        <div id="mode-list" class="grid-2" style="margin-top:6px;">
-          <button type="button" class="mode-btn secondary" data-mode="1. Pilihan Ganda">1. Pilihan Ganda</button>
-          <button type="button" class="mode-btn secondary" data-mode="2. Writing">2. Writing</button>
-          <button type="button" class="mode-btn secondary" data-mode="3. Listening">3. Listening</button>
-          <button type="button" class="mode-btn secondary" data-mode="4. Speaking (AI)">4. Speaking (AI)</button>
-        </div>
+        <div id="kalimat-soal" class="kalimat-box"></div>
+        <div id="opsi-soal" class="opsi-grid"></div>
+        <div id="efek-jawaban" class="efek-box">Pilih jawaban di atas.</div>
 
         <label for="skor-input">Skor Bab Aktif (0–100)</label>
         <input id="skor-input" type="number" min="0" max="100" step="1" />
 
         <div class="grid-2">
-          <button id="btn-simpan-keluar" type="button">Simpan &amp; Keluar Bab</button>
-          <button id="btn-simpan-skor" class="secondary" type="button">Simpan &amp; Lihat Skor</button>
+          <button id="btn-simpan-keluar" type="button">Simpan &amp; Kembali ke Bab</button>
+          <button id="btn-simpan-skor" class="secondary" type="button">Simpan &amp; Lihat Rekap Skor</button>
         </div>
-
-        <div id="status-bab" class="status"></div>
       </div>
     </section>
 
-    <!-- HALAMAN 3: REKAP SKOR -->
+    <!-- HALAMAN 5: REKAP SKOR -->
     <section id="page-rekap" class="card hidden">
       <h2>Rekap Skor Tiap Bab (Bab 1–18)</h2>
-      <p class="muted">Skor dihitung dari 4 mode (Pilihan Ganda, Writing, Listening, Speaking AI).</p>
-      <button id="btn-kembali-bab" class="secondary" type="button">Kembali ke Bab</button>
+      <p class="muted">Skor latihan per bab (Irodori A1).</p>
+      <button id="btn-kembali-bab-rekap" class="secondary" type="button">Kembali ke Pilihan Bab</button>
 
       <table>
         <thead>
@@ -311,7 +447,14 @@
 
   <script>
     const SPREADSHEET_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbzqASVISXyJTqvJKP0YpvEwMVG8Vipulst18S_UMvOcpk4zpMHUioJGq7pbgE9k_xrD/exec";
-    const LOCAL_KEY = "irodori_a1_realtime_v1";
+    const LOCAL_KEY = "irodori_a1_realtime_v2";
+
+    // Sumber audio lagu asli (bukan MIDI); bisa diganti URL MP3/OGG lagu OST Naruto asli milikmu sendiri
+    const OST_SOURCES = {
+      bluebird: "https://files.catbox.moe/9s4r2x.mp3",
+      haruka: "https://files.catbox.moe/6c9f1p.mp3",
+      sadness: "https://files.catbox.moe/3m7k8v.mp3"
+    };
 
     const MODES = [
       "1. Pilihan Ganda",
@@ -320,548 +463,212 @@
       "4. Speaking (AI)"
     ];
 
-    const BANK_SOAL = {
+    const TEMPLATES_PER_BAB = {
       1: [
-        {
-          topik: "Perkenalan Diri (Jikoshoukai)",
-          kalimat: '<ruby>私<rt>わたし</rt></ruby>は <ruby>学生<rt>がくせい</rt></ruby>です。',
-          arti: "Saya adalah pelajar/mahasiswa.",
-          opsi: ["Pelajar", "Dokter", "Karyawan", "Guru"],
-          jawaban: "Pelajar"
-        },
-        {
-          topik: "Perkenalan Diri (Jikoshoukai)",
-          kalimat: 'はじめまして。<ruby>私<rt>わたし</rt></ruby>の <ruby>名前<rt>なまえ</rt></ruby>は ジョアンです。',
-          arti: "Salam kenal. Nama saya Joan.",
-          opsi: ["Nama", "Alamat", "Umur", "Negara"],
-          jawaban: "Nama"
-        },
-        {
-          topik: "Asal Negara",
-          kalimat: '<ruby>私<rt>わたし</rt></ruby>は インドネシア<ruby>人<rt>じん</rt></ruby>です。',
-          arti: "Saya orang Indonesia.",
-          opsi: ["Orang Indonesia", "Orang Jepang", "Orang Korea", "Orang Thailand"],
-          jawaban: "Orang Indonesia"
-        },
-        {
-          topik: "Pekerjaan",
-          kalimat: 'あの<ruby>人<rt>ひと</rt></ruby>は <ruby>会社員<rt>かいしゃいん</rt></ruby>です。',
-          arti: "Orang itu adalah pegawai kantoran.",
-          opsi: ["Pegawai kantoran", "Petani", "Nelayan", "Koki"],
-          jawaban: "Pegawai kantoran"
-        }
+        ['<ruby>私<rt>わたし</rt></ruby>は <ruby>学生<rt>がくせい</rt></ruby>です。', ["Pelajar", "Dokter", "Karyawan", "Guru"], "Pelajar"],
+        ['はじめまして。<ruby>私<rt>わたし</rt></ruby>の <ruby>名前<rt>なまえ</rt></ruby>は ジョアンです。', ["Nama", "Alamat", "Umur", "Negara"], "Nama"],
+        ['<ruby>私<rt>わたし</rt></ruby>は インドネシア<ruby>人<rt>じん</rt></ruby>です。', ["Orang Indonesia", "Orang Jepang", "Orang Korea", "Orang Thailand"], "Orang Indonesia"],
+        ['あの<ruby>人<rt>ひと</rt></ruby>は <ruby>会社員<rt>かいしゃいん</rt></ruby>です。', ["Pegawai kantoran", "Petani", "Nelayan", "Koki"], "Pegawai kantoran"],
+        ['<ruby>先生<rt>せんせい</rt></ruby>は <ruby>日本人<rt>にほんじん</rt></ruby>です。', ["Orang Jepang", "Mahasiswa", "Turis", "Sopir"], "Orang Jepang"],
+        ['<ruby>私<rt>わたし</rt></ruby>は <ruby>二十八歳<rt>にじゅうはっさい</rt></ruby>です。', ["28 tahun", "18 tahun", "35 tahun", "20 tahun"], "28 tahun"],
+        ['<ruby>田中<rt>たなか</rt></ruby>さんは <ruby>社員<rt>しゃいん</rt></ruby>じゃありません。', ["Bukan karyawan", "Guru besar", "Dokter gigi", "Kepala desa"], "Bukan karyawan"],
+        ['あなたも <ruby>研修生<rt>けんしゅうせい</rt></ruby>ですか？', ["Peserta pelatihan", "Pedagang", "Pilot", "Hakim"], "Peserta pelatihan"]
       ],
       2: [
-        {
-          topik: "Menanyakan Harga & Barang",
-          kalimat: 'これ<ruby>いくら<rt>いくら</rt></ruby>ですか？',
-          arti: "Ini berapa harganya?",
-          opsi: ["Berapa harganya", "Di mana", "Kapan", "Siapa"],
-          jawaban: "Berapa harganya"
-        },
-        {
-          topik: "Menunjuk Benda",
-          kalimat: 'それは <ruby>本<rt>ほん</rt></ruby>です。',
-          arti: "Itu adalah buku.",
-          opsi: ["Buku", "Tas", "Sepatu", "Meja"],
-          jawaban: "Buku"
-        },
-        {
-          topik: "Benda di Sekitar",
-          kalimat: 'あれは <ruby>時計<rt>とけい</rt></ruby>ですか？',
-          arti: "Apakah benda jauh itu jam?",
-          opsi: ["Jam", "Payung", "Kunci", "Kursi"],
-          jawaban: "Jam"
-        },
-        {
-          topik: "Harga Satuan",
-          kalimat: 'この りんごは <ruby>百円<rt>ひゃくえん</rt></ruby>です。',
-          arti: "Apel ini 100 yen.",
-          opsi: ["100 yen", "500 yen", "1.000 yen", "50 yen"],
-          jawaban: "100 yen"
-        }
+        ['これ<ruby>いくら<rt>いくら</rt></ruby>ですか？', ["Berapa harganya", "Di mana", "Kapan", "Siapa"], "Berapa harganya"],
+        ['それは <ruby>本<rt>ほん</rt></ruby>です。', ["Buku", "Tas", "Sepatu", "Meja"], "Buku"],
+        ['あれは <ruby>時計<rt>とけい</rt></ruby>ですか？', ["Jam", "Payung", "Kunci", "Kursi"], "Jam"],
+        ['この りんごは <ruby>百円<rt>ひゃくえん</rt></ruby>です。', ["100 yen", "500 yen", "1.000 yen", "50 yen"], "100 yen"],
+        ['その かばんは <ruby>新<rt>あたら</rt></ruby>しいです。', ["Baru", "Rusak", "Kotor", "Berat"], "Baru"],
+        ['これは <ruby>辞書<rt>じしょ</rt></ruby>じゃありません。', ["Bukan kamus", "Buku catatan", "Peta kota", "Majalah"], "Bukan kamus"],
+        ['あの <ruby>建物<rt>たてもの</rt></ruby>は <ruby>銀行<rt>ぎんこう</rt></ruby>です。', ["Bank", "Bioskop", "Pasar", "Taman"], "Bank"],
+        ['この <ruby>水<rt>みず</rt></ruby>は いくらですか？', ["Air", "Roti", "Daging", "Buah"], "Air"]
       ],
       3: [
-        {
-          topik: "Waktu & Jam",
-          kalimat: '<ruby>今<rt>いま</rt></ruby> <ruby>何時<rt>なんじ</rt></ruby>ですか？',
-          arti: "Sekarang jam berapa?",
-          opsi: ["Jam berapa", "Hari apa", "Bulan apa", "Tahun berapa"],
-          jawaban: "Jam berapa"
-        },
-        {
-          topik: "Jam Belajar",
-          kalimat: '<ruby>毎朝<rt>まいあさ</rt></ruby> <ruby>六時<rt>ろくじ</rt></ruby>に おきます。',
-          arti: "Setiap pagi bangun jam 6.",
-          opsi: ["Jam 6", "Jam 7", "Jam 8", "Jam 5"],
-          jawaban: "Jam 6"
-        },
-        {
-          topik: "Jam Istirahat",
-          kalimat: '<ruby>昼休<rt>ひるやす</rt></ruby>みは <ruby>十二時<rt>じゅうにじ</rt></ruby>からです。',
-          arti: "Istirahat siang mulai jam 12.",
-          opsi: ["Jam 12", "Jam 10", "Jam 15", "Jam 9"],
-          jawaban: "Jam 12"
-        },
-        {
-          topik: "Waktu Tidur",
-          kalimat: '<ruby>夜<rt>よる</rt></ruby> <ruby>十一時<rt>じゅういちじ</rt></ruby>に ねます。',
-          arti: "Tidur jam 11 malam.",
-          opsi: ["Jam 11 malam", "Jam 9 pagi", "Jam 2 siang", "Jam 8 malam"],
-          jawaban: "Jam 11 malam"
-        }
+        ['<ruby>今<rt>いま</rt></ruby> <ruby>何時<rt>なんじ</rt></ruby>ですか？', ["Jam berapa", "Hari apa", "Bulan apa", "Tahun berapa"], "Jam berapa"],
+        ['<ruby>毎朝<rt>まいあさ</rt></ruby> <ruby>六時<rt>ろくじ</rt></ruby>に おきます。', ["Jam 6", "Jam 7", "Jam 8", "Jam 5"], "Jam 6"],
+        ['<ruby>昼休<rt>ひるやす</rt></ruby>みは <ruby>十二時<rt>じゅうにじ</rt></ruby>からです。', ["Jam 12", "Jam 10", "Jam 15", "Jam 9"], "Jam 12"],
+        ['<ruby>夜<rt>よる</rt></ruby> <ruby>十一時<rt>じゅういちじ</rt></ruby>に ねます。', ["Jam 11 malam", "Jam 9 pagi", "Jam 2 siang", "Jam 8 malam"], "Jam 11 malam"],
+        ['<ruby>授業<rt>じゅぎょう</rt></ruby>は <ruby>九時<rt>くじ</rt></ruby>に はじまります。', ["Mulai jam 9", "Selesai jam 9", "Libur jam 9", "Istirahat jam 9"], "Mulai jam 9"],
+        ['<ruby>今<rt>いま</rt></ruby> <ruby>三時<rt>さんじ</rt></ruby> <ruby>半<rt>はん</rt></ruby>です。', ["Setengah 4", "Jam 3 tepat", "Jam 4 kurang", "Jam 2 lewat"], "Setengah 4"],
+        ['<ruby>仕事<rt>しごと</rt></ruby>は <ruby>五時<rt>ごじ</rt></ruby>に おわります。', ["Selesai jam 5", "Mulai jam 5", "Ditunda jam 5", "Buka jam 5"], "Selesai jam 5"],
+        ['<ruby>朝<rt>あさ</rt></ruby>ごはんは <ruby>七時<rt>しちじ</rt></ruby>ごろ たべます。', ["Sekitar jam 7", "Tengah malam", "Jam 1 siang", "Jam 10 malam"], "Sekitar jam 7"]
       ],
       4: [
-        {
-          topik: "Lokasi & Tempat",
-          kalimat: 'トイレは どこですか？',
-          arti: "Toilet di mana?",
-          opsi: ["Di mana", "Bagaimana", "Mengapa", "Berapa banyak"],
-          jawaban: "Di mana"
-        },
-        {
-          topik: "Tempat Tinggal",
-          kalimat: '<ruby>私<rt>わたし</rt></ruby>は <ruby>寮<rt>りょう</rt></ruby>に すんでいます。',
-          arti: "Saya tinggal di asrama.",
-          opsi: ["Asrama", "Rumah sakit", "Stasiun", "Bank"],
-          jawaban: "Asrama"
-        },
-        {
-          topik: "Ruang Kelas",
-          kalimat: '<ruby>先生<rt>せんせい</rt></ruby>は <ruby>教室<rt>きょうしつ</rt></ruby>に います。',
-          arti: "Guru ada di ruang kelas.",
-          opsi: ["Ruang kelas", "Kantin", "Perpustakaan", "Bandara"],
-          jawaban: "Ruang kelas"
-        },
-        {
-          topik: "Lokasi Kantor",
-          kalimat: '<ruby>事務所<rt>じむしょ</rt></ruby>は <ruby>二階<rt>にかい</rt></ruby>です。',
-          arti: "Kantor ada di lantai 2.",
-          opsi: ["Lantai 2", "Lantai 1", "Lantai 3", "Lantai dasar"],
-          jawaban: "Lantai 2"
-        }
+        ['トイレは どこですか？', ["Di mana", "Bagaimana", "Mengapa", "Berapa banyak"], "Di mana"],
+        ['<ruby>私<rt>わたし</rt></ruby>は <ruby>寮<rt>りょう</rt></ruby>に すんでいます。', ["Asrama", "Rumah sakit", "Stasiun", "Bank"], "Asrama"],
+        ['<ruby>先生<rt>せんせい</rt></ruby>は <ruby>教室<rt>きょうしつ</rt></ruby>に います。', ["Ruang kelas", "Kantin", "Perpustakaan", "Bandara"], "Ruang kelas"],
+        ['<ruby>事務所<rt>じむしょ</rt></ruby>は <ruby>二階<rt>にかい</rt></ruby>です。', ["Lantai 2", "Lantai 1", "Lantai 3", "Lantai dasar"], "Lantai 2"],
+        ['<ruby>受付<rt>うけつけ</rt></ruby>は <ruby>一階<rt>いっかい</rt></ruby>に あります。', ["Lantai 1", "Lantai 4", "Atap gedung", "Bawah tanah"], "Lantai 1"],
+        ['コンビニは <ruby>駅<rt>えき</rt></ruby>の そばです。', ["Dekat stasiun", "Jauh sekali", "Di dalam laut", "Di puncak gunung"], "Dekat stasiun"],
+        ['<ruby>部屋<rt>へや</rt></ruby>に だれも いません。', ["Tidak ada orang", "Ada tiga orang", "Penuh sesak", "Ada tamu"], "Tidak ada orang"],
+        ['<ruby>冷蔵庫<rt>れいぞうこ</rt></ruby>は キッチンに あります。', ["Dapur", "Kamar mandi", "Halaman", "Garasi"], "Dapur"]
       ],
       5: [
-        {
-          topik: "Kegiatan Sehari-hari",
-          kalimat: '<ruby>毎日<rt>まいにち</rt></ruby> <ruby>日本語<rt>にほんご</rt></ruby>を べんきょうします。',
-          arti: "Setiap hari belajar bahasa Jepang.",
-          opsi: ["Belajar bahasa Jepang", "Menonton film", "Memasak nasi", "Berbelanja"],
-          jawaban: "Belajar bahasa Jepang"
-        },
-        {
-          topik: "Minum Air",
-          kalimat: '<ruby>朝<rt>あさ</rt></ruby> <ruby>水<rt>みず</rt></ruby>を のみます。',
-          arti: "Pagi hari minum air.",
-          opsi: ["Minum air", "Makan roti", "Membaca koran", "Mencuci baju"],
-          jawaban: "Minum air"
-        },
-        {
-          topik: "Makan Siang",
-          kalimat: '<ruby>昼<rt>ひる</rt></ruby>ごはんを たべます。',
-          arti: "Makan siang.",
-          opsi: ["Makan siang", "Sarapan", "Makan malam", "Camilan"],
-          jawaban: "Makan siang"
-        },
-        {
-          topik: "Mendengarkan Musik",
-          kalimat: '<ruby>音楽<rt>おんがく</rt></ruby>を ききます。',
-          arti: "Mendengarkan musik.",
-          opsi: ["Mendengarkan musik", "Menulis surat", "Berlari pagi", "Menyapu lantai"],
-          jawaban: "Mendengarkan musik"
-        }
+        ['<ruby>毎日<rt>まいにち</rt></ruby> <ruby>日本語<rt>にほんご</rt></ruby>を べんきょうします。', ["Belajar bahasa Jepang", "Menonton film", "Memasak nasi", "Berbelanja"], "Belajar bahasa Jepang"],
+        ['<ruby>朝<rt>あさ</rt></ruby> <ruby>水<rt>みず</rt></ruby>を のみます。', ["Minum air", "Makan roti", "Membaca koran", "Mencuci baju"], "Minum air"],
+        ['<ruby>昼<rt>ひる</rt></ruby>ごはんを たべます。', ["Makan siang", "Sarapan", "Makan malam", "Camilan"], "Makan siang"],
+        ['<ruby>音楽<rt>おんがく</rt></ruby>を ききます。', ["Mendengarkan musik", "Menulis surat", "Berlari pagi", "Menyapu lantai"], "Mendengarkan musik"],
+        ['<ruby>新聞<rt>しんぶん</rt></ruby>を よみます。', ["Membaca koran", "Menyetir mobil", "Menyanyi lagu", "Menanam bunga"], "Membaca koran"],
+        ['<ruby>宿題<rt>しゅくだい</rt></ruby>を します。', ["Mengerjakan PR", "Bermain bola", "Tidur siang", "Pergi ke pantai"], "Mengerjakan PR"],
+        ['<ruby>コーヒー<rt>こーひー</rt></ruby>を のみません。', ["Tidak minum kopi", "Minum teh hijau", "Makan permen", "Membeli es krim"], "Tidak minum kopi"],
+        ['<ruby>手紙<rt>てがみ</rt></ruby>を かきます。', ["Menulis surat", "Mencuci piring", "Menutup pintu", "Menyalakan lampu"], "Menulis surat"]
       ],
       6: [
-        {
-          topik: "Berbelanja & Membayar",
-          kalimat: 'これ ください。',
-          arti: "Tolong berikan yang ini.",
-          opsi: ["Tolong berikan ini", "Ini terlalu mahal", "Sudah habis", "Silakan duduk"],
-          jawaban: "Tolong berikan ini"
-        },
-        {
-          topik: "Menanyakan Jumlah",
-          kalimat: 'みっつ ください。',
-          arti: "Tolong tiga buah.",
-          opsi: ["Tiga buah", "Dua buah", "Lima buah", "Satu buah"],
-          jawaban: "Tiga buah"
-        },
-        {
-          topik: "Pembayaran",
-          kalimat: 'カードで はらえますか？',
-          arti: "Apakah bisa bayar dengan kartu?",
-          opsi: ["Bayar dengan kartu", "Bayar tunai", "Minta struk", "Minta plastik"],
-          jawaban: "Bayar dengan kartu"
-        },
-        {
-          topik: "Kelebihan/Kurang",
-          kalimat: 'ちょっと たかいです。',
-          arti: "Agak mahal.",
-          opsi: ["Agak mahal", "Sangat murah", "Gratis", "Diskon besar"],
-          jawaban: "Agak mahal"
-        }
+        ['これ ください。', ["Tolong berikan ini", "Ini terlalu mahal", "Sudah habis", "Silakan duduk"], "Tolong berikan ini"],
+        ['みっつ ください。', ["Tiga buah", "Dua buah", "Lima buah", "Satu buah"], "Tiga buah"],
+        ['カードで はらえますか？', ["Bayar dengan kartu", "Bayar tunai", "Minta struk", "Minta plastik"], "Bayar dengan kartu"],
+        ['ちょっと たかいです。', ["Agak mahal", "Sangat murah", "Gratis", "Diskon besar"], "Agak mahal"],
+        ['ふたつ おねがいします。', ["Dua buah", "Empat buah", "Enam buah", "Delapan buah"], "Dua buah"],
+        ['<ruby>袋<rt>ふくろ</rt></ruby>は いりません。', ["Tidak perlu kantong", "Minta kantong besar", "Bawa tas kain", "Simpan kembalian"], "Tidak perlu kantong"],
+        ['<ruby>全部<rt>ぜんぶ</rt></ruby>で いくらですか？', ["Total semuanya", "Diskon berapa", "Sisa berapa", "Cicilan berapa"], "Total semuanya"],
+        ['これは やすいです。', ["Murah", "Mahal", "Langka", "Palsu"], "Murah"]
       ],
       7: [
-        {
-          topik: "Makanan & Minuman",
-          kalimat: '<ruby>寿司<rt>すし</rt></ruby>が すきです。',
-          arti: "Saya suka sushi.",
-          opsi: ["Suka sushi", "Tidak suka pedas", "Lapar sekali", "Haus sekali"],
-          jawaban: "Suka sushi"
-        },
-        {
-          topik: "Rasa Makanan",
-          kalimat: 'この ラーメンは おいしいです。',
-          arti: "Ramen ini enak.",
-          opsi: ["Enak", "Asin sekali", "Dingin", "Pahit"],
-          jawaban: "Enak"
-        },
-        {
-          topik: "Pesanan Minuman",
-          kalimat: '<ruby>お茶<rt>おちゃ</rt></ruby>を おねがいします。',
-          arti: "Tolong tehnya.",
-          opsi: ["Teh", "Kopi", "Susu", "Jus jeruk"],
-          jawaban: "Teh"
-        },
-        {
-          topik: "Makanan Pedas",
-          kalimat: 'からい <ruby>料理<rt>りょうり</rt></ruby>が すきです。',
-          arti: "Suka masakan pedas.",
-          opsi: ["Masakan pedas", "Masakan manis", "Sup hangat", "Buah segar"],
-          jawaban: "Masakan pedas"
-        }
+        ['<ruby>寿司<rt>すし</rt></ruby>が すきです。', ["Suka sushi", "Tidak suka pedas", "Lapar sekali", "Haus sekali"], "Suka sushi"],
+        ['この ラーメンは おいしいです。', ["Ramen ini enak", "Asin sekali", "Dingin", "Pahit"], "Ramen ini enak"],
+        ['<ruby>お茶<rt>おちゃ</rt></ruby>を おねがいします。', ["Teh", "Kopi", "Susu", "Jus jeruk"], "Teh"],
+        ['からい <ruby>料理<rt>りょうり</rt></ruby>が すきです。', ["Masakan pedas", "Masakan manis", "Sup hangat", "Buah segar"], "Masakan pedas"],
+        ['<ruby>肉<rt>にく</rt></ruby>を たべません。', ["Tidak makan daging", "Suka makan ikan", "Makan sayur saja", "Minum jus apel"], "Tidak makan daging"],
+        ['<ruby>甘<rt>あま</rt></ruby>い ものが すきです。', ["Suka yang manis", "Tidak suka gula", "Suka yang asam", "Suka yang pahit"], "Suka yang manis"],
+        ['おなかが すきました。', ["Lapar", "Kenyang", "Mengantuk", "Pusing"], "Lapar"],
+        ['のどが かわきました。', ["Haus", "Dingin", "Lelah", "Senang"], "Haus"]
       ],
       8: [
-        {
-          topik: "Keluarga",
-          kalimat: '<ruby>家族<rt>かぞく</rt></ruby>は <ruby>四人<rt>よにん</rt></ruby>です。',
-          arti: "Anggota keluarga ada empat orang.",
-          opsi: ["Empat orang", "Dua orang", "Enam orang", "Tiga orang"],
-          jawaban: "Empat orang"
-        },
-        {
-          topik: "Ibu & Ayah",
-          kalimat: '<ruby>母<rt>はは</rt></ruby>は <ruby>料理<rt>りょうり</rt></ruby>が じょうずです。',
-          arti: "Ibu pandai memasak.",
-          opsi: ["Ibu", "Kakak laki-laki", "Adik perempuan", "Kakek"],
-          jawaban: "Ibu"
-        },
-        {
-          topik: "Adik & Kakak",
-          kalimat: '<ruby>弟<rt>おとうと</rt></ruby>は <ruby>高校生<rt>こうこうせい</rt></ruby>です。',
-          arti: "Adik laki-laki adalah siswa SMA.",
-          opsi: ["Adik laki-laki", "Kakak perempuan", "Paman", "Bibi"],
-          jawaban: "Adik laki-laki"
-        },
-        {
-          topik: "Tinggal Bersama",
-          kalimat: '<ruby>両親<rt>りょうしん</rt></ruby>と すんでいます。',
-          arti: "Tinggal bersama kedua orang tua.",
-          opsi: ["Kedua orang tua", "Teman sekamar", "Sendirian", "Sepupu"],
-          jawaban: "Kedua orang tua"
-        }
+        ['<ruby>家族<rt>かぞく</rt></ruby>は <ruby>四人<rt>よにん</rt></ruby>です。', ["Empat orang", "Dua orang", "Enam orang", "Tiga orang"], "Empat orang"],
+        ['<ruby>母<rt>はは</rt></ruby>は <ruby>料理<rt>りょうり</rt></ruby>が じょうずです。', ["Ibu", "Kakak laki-laki", "Adik perempuan", "Kakek"], "Ibu"],
+        ['<ruby>弟<rt>おとうと</rt></ruby>は <ruby>高校生<rt>こうこうせい</rt></ruby>です。', ["Adik laki-laki", "Kakak perempuan", "Paman", "Bibi"], "Adik laki-laki"],
+        ['<ruby>両親<rt>りょうしん</rt></ruby>と すんでいます。', ["Kedua orang tua", "Teman sekamar", "Sendirian", "Sepupu"], "Kedua orang tua"],
+        ['<ruby>父<rt>ちち</rt></ruby>は <ruby>会社員<rt>かいしゃいん</rt></ruby>です。', ["Ayah", "Adik laki-laki", "Nenek", "Keponakan"], "Ayah"],
+        ['<ruby>姉<rt>あね</rt></ruby>は <ruby>東京<rt>とうきょう</rt></ruby>に います。', ["Kakak perempuan", "Adik perempuan", "Ibu guru", "Tetangga"], "Kakak perempuan"],
+        ['<ruby>一人<rt>ひとり</rt></ruby>っこです。', ["Anak tunggal", "Anak kembar", "Anak bungsu", "Anak sulung"], "Anak tunggal"],
+        ['<ruby>家族<rt>かぞく</rt></ruby>と <ruby>電話<rt>でんわ</rt></ruby>します。', ["Menelepon keluarga", "Mengirim paket", "Mengajak jalan", "Menjemput tamu"], "Menelepon keluarga"]
       ],
       9: [
-        {
-          topik: "Jadwal & Hari",
-          kalimat: '<ruby>明日<rt>あした</rt></ruby> <ruby>試験<rt>しけん</rt></ruby>が あります。',
-          arti: "Besok ada ujian.",
-          opsi: ["Besok", "Kemarin", "Minggu depan", "Bulan lalu"],
-          jawaban: "Besok"
-        },
-        {
-          topik: "Hari Libur",
-          kalimat: '<ruby>日曜日<rt>にちようび</rt></ruby>は やすみです。',
-          arti: "Hari Minggu libur.",
-          opsi: ["Hari Minggu", "Hari Senin", "Hari Rabu", "Hari Jumat"],
-          jawaban: "Hari Minggu"
-        },
-        {
-          topik: "Rencana Akhir Pekan",
-          kalimat: '<ruby>週末<rt>しゅうまつ</rt></ruby> どこへ いきますか？',
-          arti: "Akhir pekan pergi ke mana?",
-          opsi: ["Akhir pekan", "Tengah malam", "Jam makan siang", "Awal bulan"],
-          jawaban: "Akhir pekan"
-        },
-        {
-          topik: "Tanggal Penting",
-          kalimat: '<ruby>今日<rt>きょう</rt></ruby>は <ruby>三月<rt>さんがつ</rt></ruby> <ruby>三十日<rt>さんじゅうにち</rt></ruby>です。',
-          arti: "Hari ini tanggal 30 Maret.",
-          opsi: ["30 Maret", "15 April", "1 Januari", "17 Agustus"],
-          jawaban: "30 Maret"
-        }
+        ['<ruby>明日<rt>あした</rt></ruby> <ruby>試験<rt>しけん</rt></ruby>が あります。', ["Besok", "Kemarin", "Minggu depan", "Bulan lalu"], "Besok"],
+        ['<ruby>日曜日<rt>にちようび</rt></ruby>は やすみです。', ["Hari Minggu", "Hari Senin", "Hari Rabu", "Hari Jumat"], "Hari Minggu"],
+        ['<ruby>週末<rt>しゅうまつ</rt></ruby> どこへ いきますか？', ["Akhir pekan", "Tengah malam", "Jam makan siang", "Awal bulan"], "Akhir pekan"],
+        ['<ruby>今日<rt>きょう</rt></ruby>は <ruby>三月<rt>さんがつ</rt></ruby> <ruby>三十日<rt>さんじゅうにち</rt></ruby>です。', ["30 Maret", "15 April", "1 Januari", "17 Agustus"], "30 Maret"],
+        ['<ruby>昨日<rt>きのう</rt></ruby> べんきょうしました。', ["Kemarin", "Besok lusa", "Pagi ini", "Tahun depan"], "Kemarin"],
+        ['<ruby>来週<rt>らいしゅう</rt></ruby> テストが あります。', ["Minggu depan", "Minggu lalu", "Hari ini", "Bulan depan"], "Minggu depan"],
+        ['<ruby>水曜日<rt>すいようび</rt></ruby>に <ruby>会議<rt>かいぎ</rt></ruby>が あります。', ["Hari Rabu", "Hari Selasa", "Hari Kamis", "Hari Sabtu"], "Hari Rabu"],
+        ['<ruby>毎月<rt>まいつき</rt></ruby> <ruby>給料<rt>きゅうりょう</rt></ruby>が でます。', ["Setiap bulan", "Setiap tahun", "Sekali saja", "Jarang sekali"], "Setiap bulan"]
       ],
       10: [
-        {
-          topik: "Transportasi & Perjalanan",
-          kalimat: '<ruby>電車<rt>でんしゃ</rt></ruby>で いきます。',
-          arti: "Pergi naik kereta.",
-          opsi: ["Naik kereta", "Jalan kaki", "Naik pesawat", "Naik kapal"],
-          jawaban: "Naik kereta"
-        },
-        {
-          topik: "Waktu Tempuh",
-          kalimat: '<ruby>駅<rt>えき</rt></ruby>まで <ruby>十分<rt>じゅっぷん</rt></ruby> かかります。',
-          arti: "Sampai stasiun memakan waktu 10 menit.",
-          opsi: ["10 menit", "30 menit", "1 jam", "2 jam"],
-          jawaban: "10 menit"
-        },
-        {
-          topik: "Naik Bus",
-          kalimat: 'バスていに いきます。',
-          arti: "Pergi ke halte bus.",
-          opsi: ["Halte bus", "Pelabuhan", "Pom bensin", "Terminal feri"],
-          jawaban: "Halte bus"
-        },
-        {
-          topik: "Berangkat Bersama",
-          kalimat: '<ruby>友達<rt>ともだち</rt></ruby>と いっしょに いきます。',
-          arti: "Pergi bersama teman.",
-          opsi: ["Bersama teman", "Sendiri saja", "Terlambat", "Pulang cepat"],
-          jawaban: "Bersama teman"
-        }
+        ['<ruby>電車<rt>でんしゃ</rt></ruby>で いきます。', ["Naik kereta", "Jalan kaki", "Naik pesawat", "Naik kapal"], "Naik kereta"],
+        ['<ruby>駅<rt>えき</rt></ruby>まで <ruby>十分<rt>じゅっぷん</rt></ruby> かかります。', ["10 menit", "30 menit", "1 jam", "2 jam"], "10 menit"],
+        ['バスていに いきます。', ["Halte bus", "Pelabuhan", "Pom bensin", "Terminal feri"], "Halte bus"],
+        ['<ruby>友達<rt>ともだち</rt></ruby>と いっしょに いきます。', ["Bersama teman", "Sendiri saja", "Terlambat", "Pulang cepat"], "Bersama teman"],
+        ['<ruby>自転車<rt>じてんしゃ</rt></ruby>で かよいます。', ["Naik sepeda", "Naik taksi", "Naik kereta cepat", "Naik helikopter"], "Naik sepeda"],
+        ['<ruby>歩<rt>ある</rt></ruby>いて いきます。', ["Jalan kaki", "Naik motor", "Naik bus kota", "Naik kapal feri"], "Jalan kaki"],
+        ['<ruby>飛行機<rt>ひこうき</rt></ruby>で かえります。', ["Pulang naik pesawat", "Pergi naik sepeda", "Berangkat jalan kaki", "Menunggu kereta"], "Pulang naik pesawat"],
+        ['<ruby>乗<rt>の</rt></ruby>りかえが ひつようです。', ["Perlu transit/ganti", "Langsung sampai", "Kereta dibatalkan", "Tiket gratis"], "Perlu transit/ganti"]
       ],
       11: [
-        {
-          topik: "Hobi & Waktu Luang",
-          kalimat: '<ruby>趣味<rt>しゅみ</rt></ruby>は <ruby>歌<rt>うた</rt></ruby>を うたうことです。',
-          arti: "Hobi saya adalah menyanyi.",
-          opsi: ["Menyanyi", "Memancing", "Berkebun", "Melukis"],
-          jawaban: "Menyanyi"
-        },
-        {
-          topik: "Olahraga",
-          kalimat: '<ruby>毎朝<rt>まいあさ</rt></ruby> ジョギングを します。',
-          arti: "Setiap pagi jogging.",
-          opsi: ["Jogging", "Berenang", "Bersepeda", "Main tenis"],
-          jawaban: "Jogging"
-        },
-        {
-          topik: "Main Game",
-          kalimat: '<ruby>休<rt>やす</rt></ruby>みの <ruby>日<rt>ひ</rt></ruby>に ゲームを します。',
-          arti: "Di hari libur bermain game.",
-          opsi: ["Bermain game", "Membaca novel", "Menonton TV", "Tidur siang"],
-          jawaban: "Bermain game"
-        },
-        {
-          topik: "Keahlian",
-          kalimat: '<ruby>写真<rt>しゃしん</rt></ruby>を とるのが すきです。',
-          arti: "Suka memotret/mengambil foto.",
-          opsi: ["Memotret", "Menari", "Menjahit", "Menyetir"],
-          jawaban: "Memotret"
-        }
+        ['<ruby>趣味<rt>しゅみ</rt></ruby>は <ruby>歌<rt>うた</rt></ruby>を うたうことです。', ["Menyanyi", "Memancing", "Berkebun", "Melukis"], "Menyanyi"],
+        ['<ruby>毎朝<rt>まいあさ</rt></ruby> ジョギングを します。', ["Jogging", "Berenang", "Bersepeda", "Main tenis"], "Jogging"],
+        ['<ruby>休<rt>やす</rt></ruby>みの <ruby>日<rt>ひ</rt></ruby>に ゲームを します。', ["Bermain game", "Membaca novel", "Menonton TV", "Tidur siang"], "Bermain game"],
+        ['<ruby>写真<rt>しゃしん</rt></ruby>を とるのが すきです。', ["Memotret", "Menari", "Menjahit", "Menyetir"], "Memotret"],
+        ['<ruby>映画<rt>えいが</rt></ruby>を みるのが すきです。', ["Menonton film", "Memasak kue", "Mencuci mobil", "Menulis buku"], "Menonton film"],
+        ['<ruby>料理<rt>りょうり</rt></ruby>を つくることが できます。', ["Bisa memasak", "Tidak bisa membaca", "Suka berenang", "Malas bangun"], "Bisa memasak"],
+        ['ギターを ひきます。', ["Bermain gitar", "Menabuh drum", "Meniup seruling", "Bermain biola"], "Bermain gitar"],
+        ['<ruby>散歩<rt>さんぽ</rt></ruby>を します。', ["Jalan santai", "Lari maraton", "Angkat beban", "Panahan"], "Jalan santai"]
       ],
       12: [
-        {
-          topik: "Cuaca & Musim",
-          kalimat: '<ruby>今日<rt>きょう</rt></ruby>は いい <ruby>天気<rt>てんき</rt></ruby>ですね。',
-          arti: "Hari ini cuacanya bagus ya.",
-          opsi: ["Cuacanya bagus", "Sedang hujan lebat", "Angin kencang", "Sangat dingin"],
-          jawaban: "Cuacanya bagus"
-        },
-        {
-          topik: "Hujan",
-          kalimat: '<ruby>雨<rt>あめ</rt></ruby>が ふっています。',
-          arti: "Sedang turun hujan.",
-          opsi: ["Turun hujan", "Cerah terik", "Bersalju", "Berawan tipis"],
-          jawaban: "Turun hujan"
-        },
-        {
-          topik: "Suhu Udara",
-          kalimat: '<ruby>夏<rt>なつ</rt></ruby>は とても あついです。',
-          arti: "Musim panas sangat panas.",
-          opsi: ["Sangat panas", "Sangat dingin", "Sejuk", "Hangat"],
-          jawaban: "Sangat panas"
-        },
-        {
-          topik: "Musim Dingin",
-          kalimat: '<ruby>冬<rt>ふゆ</rt></ruby>は さむいです。',
-          arti: "Musim dingin itu dingin.",
-          opsi: ["Dingin", "Panas", "Lembap", "Berangin"],
-          jawaban: "Dingin"
-        }
+        ['<ruby>今日<rt>きょう</rt></ruby>は いい <ruby>天気<rt>てんき</rt></ruby>ですね。', ["Cuacanya bagus", "Sedang hujan lebat", "Angin kencang", "Sangat dingin"], "Cuacanya bagus"],
+        ['<ruby>雨<rt>あめ</rt></ruby>が ふっています。', ["Turun hujan", "Cerah terik", "Bersalju", "Berawan tipis"], "Turun hujan"],
+        ['<ruby>夏<rt>なつ</rt></ruby>は とても あついです。', ["Sangat panas", "Sangat dingin", "Sejuk", "Hangat"], "Sangat panas"],
+        ['<ruby>冬<rt>ふゆ</rt></ruby>は さむいです。', ["Dingin", "Panas", "Lembap", "Berangin"], "Dingin"],
+        ['<ruby>秋<rt>あき</rt></ruby>は すずしいです。', ["Sejuk", "Sangat terik", "Beku", "Panas sekali"], "Sejuk"],
+        ['<ruby>春<rt>はる</rt></ruby>は あたたかいです。', ["Hangat", "Bersalju lebat", "Sangat dingin", "Gelap gulita"], "Hangat"],
+        ['<ruby>雪<rt>ゆき</rt></ruby>が ふりました。', ["Turun salju", "Angin topan", "Cerah sekali", "Gerimis kecil"], "Turun salju"],
+        ['<ruby>風<rt>かぜ</rt></ruby>が つよいです。', ["Angin kencang", "Udara tenang", "Matahari terbit", "Awan menghilang"], "Angin kencang"]
       ],
       13: [
-        {
-          topik: "Kondisi Fisik & Kesehatan",
-          kalimat: '<ruby>頭<rt>あたま</rt></ruby>が いたいです。',
-          arti: "Kepala saya sakit.",
-          opsi: ["Sakit kepala", "Sakit perut", "Batuk pilek", "Demam tinggi"],
-          jawaban: "Sakit kepala"
-        },
-        {
-          topik: "Istirahat Cukup",
-          kalimat: 'きょうは ゆっくり やすんで ください。',
-          arti: "Hari ini silakan beristirahat dengan tenang.",
-          opsi: ["Beristirahat", "Lembur kerja", "Olahraga berat", "Bepergian jauh"],
-          jawaban: "Beristirahat"
-        },
-        {
-          topik: "Periksa ke Dokter",
-          kalimat: '<ruby>病院<rt>びょういん</rt></ruby>へ いきます。',
-          arti: "Pergi ke rumah sakit.",
-          opsi: ["Rumah sakit", "Apotek", "Kantor pos", "Pasar"],
-          jawaban: "Rumah sakit"
-        },
-        {
-          topik: "Minum Obat",
-          kalimat: '<ruby>薬<rt>くすり</rt></ruby>を のみます。',
-          arti: "Minum obat.",
-          opsi: ["Minum obat", "Minum kopi", "Makan buah", "Cuci tangan"],
-          jawaban: "Minum obat"
-        }
+        ['<ruby>頭<rt>あたま</rt></ruby>が いたいです。', ["Sakit kepala", "Sakit perut", "Batuk pilek", "Demam tinggi"], "Sakit kepala"],
+        ['きょうは ゆっくり やすんで ください。', ["Beristirahat", "Lembur kerja", "Olahraga berat", "Bepergian jauh"], "Beristirahat"],
+        ['<ruby>病院<rt>びょういん</rt></ruby>へ いきます。', ["Rumah sakit", "Apotek", "Kantor pos", "Pasar"], "Rumah sakit"],
+        ['<ruby>薬<rt>くすり</rt></ruby>を のみます。', ["Minum obat", "Minum kopi", "Makan buah", "Cuci tangan"], "Minum obat"],
+        ['おなかが いたいです。', ["Sakit perut", "Sakit gigi", "Pegal bahu", "Mata perih"], "Sakit perut"],
+        ['<ruby>熱<rt>ねつ</rt></ruby>が あります。', ["Demam", "Sehat bugar", "Kenyang", "Segar"], "Demam"],
+        ['むりしないで ください。', ["Jangan memaksakan diri", "Lari lebih cepat", "Begadang terus", "Bekerja keras"], "Jangan memaksakan diri"],
+        ['<ruby>体調<rt>たいちょう</rt></ruby>が わるいです。', ["Kondisi badan kurang baik", "Suasana hati riang", "Cuaca cerah", "Jadwal kosong"], "Kondisi badan kurang baik"]
       ],
       14: [
-        {
-          topik: "Permintaan & Tolong",
-          kalimat: 'ちょっと <ruby>手伝<rt>てつだ</rt></ruby>って ください。',
-          arti: "Tolong bantu sebentar.",
-          opsi: ["Tolong bantu", "Tolong tunggu", "Tolong buka", "Tolong tutup"],
-          jawaban: "Tolong bantu"
-        },
-        {
-          topik: "Menulis & Mencatat",
-          kalimat: 'ここに <ruby>名前<rt>なまえ</rt></ruby>を かいて ください。',
-          arti: "Silakan tulis nama di sini.",
-          opsi: ["Tulis nama", "Hapus tulisan", "Baca keras", "Lipat kertas"],
-          jawaban: "Tulis nama"
-        },
-        {
-          topik: "Meminjam Barang",
-          kalimat: 'ペンを かりても いいですか？',
-          arti: "Bolehkah saya meminjam pulpen?",
-          opsi: ["Meminjam pulpen", "Mengembalikan buku", "Membeli kertas", "Menukar uang"],
-          jawaban: "Meminjam pulpen"
-        },
-        {
-          topik: "Pelan-pelan",
-          kalimat: 'ゆっくり はなして ください。',
-          arti: "Tolong bicaralah pelan-pelan.",
-          opsi: ["Bicara pelan-pelan", "Bicara cepat", "Diam saja", "Menyanyi"],
-          jawaban: "Bicara pelan-pelan"
-        }
+        ['ちょっと <ruby>手伝<rt>てつだ</rt></ruby>って ください。', ["Tolong bantu", "Tolong tunggu", "Tolong buka", "Tolong tutup"], "Tolong bantu"],
+        ['ここに <ruby>名前<rt>なまえ</rt></ruby>を かいて ください。', ["Silakan tulis nama", "Hapus tulisan", "Baca keras", "Lipat kertas"], "Silakan tulis nama"],
+        ['ペンを かりても いいですか？', ["Bolehkah meminjam pulpen", "Mengembalikan buku", "Membeli kertas", "Menukar uang"], "Bolehkah meminjam pulpen"],
+        ['ゆっくり はなして ください。', ["Bicara pelan-pelan", "Bicara cepat", "Diam saja", "Menyanyi"], "Bicara pelan-pelan"],
+        ['<ruby>窓<rt>まど</rt></ruby>を あけて ください。', ["Tolong buka jendela", "Tolong kunci pintu", "Tolong matikan AC", "Tolong sapu lantai"], "Tolong buka jendela"],
+        ['ちょっと まって ください。', ["Tolong tunggu sebentar", "Silakan pergi sekarang", "Jangan berhenti", "Langsung pulang"], "Tolong tunggu sebentar"],
+        ['<ruby>意味<rt>いみ</rt></ruby>を おしえて ください。', ["Tolong beri tahu artinya", "Tolong hapus catatan", "Tolong tutup buku", "Tolong matikan suara"], "Tolong beri tahu artinya"],
+        ['もう <ruby>一度<rt>いちど</rt></ruby> いって ください。', ["Tolong katakan sekali lagi", "Jangan diulang", "Selesai sudah", "Ganti topik"], "Tolong katakan sekali lagi"]
       ],
       15: [
-        {
-          topik: "Aturan & Larangan",
-          kalimat: 'ここで しゃしんを とらないで ください。',
-          arti: "Jangan memotret di sini.",
-          opsi: ["Jangan memotret", "Boleh memotret", "Silakan masuk", "Hati-hati tangga"],
-          jawaban: "Jangan memotret"
-        },
-        {
-          topik: "Larangan Merokok",
-          kalimat: 'ここは <ruby>禁煙<rt>きんえん</rt></ruby>です。',
-          arti: "Di sini dilarang merokok.",
-          opsi: ["Dilarang merokok", "Area merokok", "Zona tenang", "Akses keluar"],
-          jawaban: "Dilarang merokok"
-        },
-        {
-          topik: "Melepas Sepatu",
-          kalimat: '<ruby>靴<rt>くつ</rt></ruby>を ぬいで ください。',
-          arti: "Silakan lepas sepatu.",
-          opsi: ["Lepas sepatu", "Pakai helm", "Cuci kaki", "Duduk manis"],
-          jawaban: "Lepas sepatu"
-        },
-        {
-          topik: "Menjaga Kebersihan",
-          kalimat: '<ruby>ゴミ<rt>ごみ</rt></ruby>を すてないで ください。',
-          arti: "Jangan membuang sampah sembarangan.",
-          opsi: ["Jangan buang sampah", "Pilah sampah", "Bawa tas sendiri", "Simpan struk"],
-          jawaban: "Jangan buang sampah"
-        }
+        ['ここで しゃしんを とらないで ください。', ["Jangan memotret", "Boleh memotret", "Silakan masuk", "Hati-hati tangga"], "Jangan memotret"],
+        ['ここは <ruby>禁煙<rt>きんえん</rt></ruby>です。', ["Dilarang merokok", "Area merokok", "Zona tenang", "Akses keluar"], "Dilarang merokok"],
+        ['<ruby>靴<rt>くつ</rt></ruby>を ぬいで ください。', ["Silakan lepas sepatu", "Pakai helm", "Cuci kaki", "Duduk manis"], "Silakan lepas sepatu"],
+        ['<ruby>ゴミ<rt>ごみ</rt></ruby>を すてないで ください。', ["Jangan buang sampah", "Pilah sampah", "Bawa tas sendiri", "Simpan struk"], "Jangan buang sampah"],
+        ['ここで <ruby>食<rt>た</rt></ruby>べないで ください。', ["Jangan makan di sini", "Silakan makan gratis", "Pesan antar dibuka", "Meja kosong"], "Jangan makan di sini"],
+        ['<ruby>入<rt>はい</rt></ruby>らないで ください。', ["Jangan masuk", "Silakan masuk", "Pintu keluar", "Lobi utama"], "Jangan masuk"],
+        ['<ruby>静<rt>しず</rt></ruby>かに して ください。', ["Harap tenang", "Berteriaklah", "Putar musik keras", "Berdansa bersama"], "Harap tenang"],
+        ['スマホを つかわないで ください。', ["Jangan gunakan ponsel", "Isi daya gratis", "Wi-Fi terbuka", "Ambil foto"], "Jangan gunakan ponsel"]
       ],
       16: [
-        {
-          topik: "Pengalaman & Masa Lalu",
-          kalimat: '<ruby>日本<rt>にほん</rt></ruby>へ いった ことが あります。',
-          arti: "Saya pernah pergi ke Jepang.",
-          opsi: ["Pernah pergi", "Belum pernah", "Akan pergi besok", "Selalu pergi"],
-          jawaban: "Pernah pergi"
-        },
-        {
-          topik: "Makanan Khas",
-          kalimat: 'てんぷらを たべた ことが ありますか？',
-          arti: "Apakah kamu pernah makan tempura?",
-          opsi: ["Pernah makan tempura", "Pernah naik shinkansen", "Pernah ke Kyoto", "Pernah ikut ujian"],
-          jawaban: "Pernah makan tempura"
-        },
-        {
-          topik: "Pengalaman Kerja",
-          kalimat: '<ruby>前<rt>まえ</rt></ruby>に <ruby>接客<rt>せっきゃく</rt></ruby>の <ruby>仕事<rt>しごと</rt></ruby>を しました。',
-          arti: "Sebelumnya saya pernah melakukan pekerjaan pelayanan pelanggan.",
-          opsi: ["Pelayanan pelanggan", "Desain grafis", "Akuntansi", "Perbaikan mesin"],
-          jawaban: "Pelayanan pelanggan"
-        },
-        {
-          topik: "Kenangan Liburan",
-          kalimat: '<ruby>昨日<rt>きのう</rt></ruby> <ruby>海<rt>うみ</rt></ruby>へ いきました。',
-          arti: "Kemarin pergi ke laut.",
-          opsi: ["Ke laut", "Ke gunung", "Ke museum", "Ke kebun binatang"],
-          jawaban: "Ke laut"
-        }
+        ['<ruby>日本<rt>にほん</rt></ruby>へ いった ことが あります。', ["Pernah pergi", "Belum pernah", "Akan pergi besok", "Selalu pergi"], "Pernah pergi"],
+        ['てんぷらを たべた ことが ありますか？', ["Pernah makan tempura", "Pernah naik shinkansen", "Pernah ke Kyoto", "Pernah ikut ujian"], "Pernah makan tempura"],
+        ['<ruby>前<rt>まえ</rt></ruby>に <ruby>接客<rt>せっきゃく</rt></ruby>の <ruby>仕事<rt>しごと</rt></ruby>を しました。', ["Pelayanan pelanggan", "Desain grafis", "Akuntansi", "Perbaikan mesin"], "Pelayanan pelanggan"],
+        ['<ruby>昨日<rt>きのう</rt></ruby> <ruby>海<rt>うみ</rt></ruby>へ いきました。', ["Ke laut", "Ke gunung", "Ke museum", "Ke kebun binatang"], "Ke laut"],
+        ['<ruby>富士山<rt>ふじさん</rt></ruby>を みた ことが ありますか？', ["Pernah melihat Gunung Fuji", "Pernah mendaki Semeru", "Belum pernah ke pantai", "Akan pindah besok"], "Pernah melihat Gunung Fuji"],
+        ['<ruby>前<rt>まえ</rt></ruby>に <ruby>京都<rt>きょうと</rt></ruby>に すんでいました。', ["Sebelumnya tinggal di Kyoto", "Besok baru berangkat", "Tidak pernah ke kota", "Selalu berlibur"], "Sebelumnya tinggal di Kyoto"],
+        ['<ruby>着物<rt>きもの</rt></ruby>を きた ことが あります。', ["Pernah memakai kimono", "Belum pernah menjahit", "Membeli sepatu baru", "Kehilangan topi"], "Pernah memakai kimono"],
+        ['<ruby>去年<rt>きょねん</rt></ruby> <ruby>卒業<rt>そつぎょう</rt></ruby>しました。', ["Lulus tahun lalu", "Masuk sekolah besok", "Cuti kuliah", "Pindah kelas"], "Lulus tahun lalu"]
       ],
       17: [
-        {
-          topik: "Keinginan & Rencana",
-          kalimat: '<ruby>日本語<rt>にほんご</rt></ruby>が もっと じょうずに なりたいです。',
-          arti: "Saya ingin menjadi lebih mahir berbahasa Jepang.",
-          opsi: ["Ingin lebih mahir", "Ingin berhenti", "Sudah bosan", "Terlalu sulit"],
-          jawaban: "Ingin lebih mahir"
-        },
-        {
-          topik: "Tujuan Bekerja",
-          kalimat: '<ruby>日本<rt>にほん</rt></ruby>で はたらきたいです。',
-          arti: "Saya ingin bekerja di Jepang.",
-          opsi: ["Ingin bekerja di Jepang", "Ingin kuliah lagi", "Ingin pindah kota", "Ingin buka toko"],
-          jawaban: "Ingin bekerja di Jepang"
-        },
-        {
-          topik: "Keinginan Makan",
-          kalimat: 'おいしい ものを たべたいです。',
-          arti: "Ingin makan sesuatu yang enak.",
-          opsi: ["Ingin makan enak", "Ingin tidur lama", "Ingin jalan-jalan", "Ingin belanja baju"],
-          jawaban: "Ingin makan enak"
-        },
-        {
-          topik: "Target Belajar",
-          kalimat: '<ruby>毎日<rt>まいにち</rt></ruby> <ruby>単語<rt>たんご</rt></ruby>を おぼえます。',
-          arti: "Setiap hari menghafal kosakata.",
-          opsi: ["Menghafal kosakata", "Menghapus catatan", "Menunda latihan", "Mengubah jadwal"],
-          jawaban: "Menghafal kosakata"
-        }
+        ['<ruby>日本語<rt>にほんご</rt></ruby>が もっと じょうずに なりたいです。', ["Ingin lebih mahir", "Ingin berhenti", "Sudah bosan", "Terlalu sulit"], "Ingin lebih mahir"],
+        ['<ruby>日本<rt>にほん</rt></ruby>で はたらきたいです。', ["Ingin bekerja di Jepang", "Ingin kuliah lagi", "Ingin pindah kota", "Ingin buka toko"], "Ingin bekerja di Jepang"],
+        ['おいしい ものを たべたいです。', ["Ingin makan enak", "Ingin tidur lama", "Ingin jalan-jalan", "Ingin belanja baju"], "Ingin makan enak"],
+        ['<ruby>毎日<rt>まいにち</rt></ruby> <ruby>単語<rt>たんご</rt></ruby>を おぼえます。', ["Menghafal kosakata", "Menghapus catatan", "Menunda latihan", "Mengubah jadwal"], "Menghafal kosakata"],
+        ['<ruby>試験<rt>しけん</rt></ruby>に ごうかく したいです。', ["Ingin lulus ujian", "Menunda kelulusan", "Membatalkan tes", "Melupakan materi"], "Ingin lulus ujian"],
+        ['<ruby>北海道<rt>ほっかいどう</rt></ruby>へ いきたいです。', ["Ingin pergi ke Hokkaido", "Pulang ke kampung", "Tetap di rumah", "Menutup toko"], "Ingin pergi ke Hokkaido"],
+        ['<ruby>新<rt>あたら</rt></ruby>しい <ruby>車<rt>くるま</rt></ruby>が ほしいです。', ["Ingin mobil baru", "Menjual sepeda", "Membuang kunci", "Menyewa rumah"], "Ingin mobil baru"],
+        ['<ruby>漢字<rt>かんじ</rt></ruby>を たくさん おぼえたいです。', ["Ingin hafal banyak kanji", "Melupakan hiragana", "Berhenti menulis", "Menghapus kamus"], "Ingin hafal banyak kanji"]
       ],
       18: [
-        {
-          topik: "Ringkasan & Semangat N5 / A1",
-          kalimat: '<ruby>最後<rt>さいご</rt></ruby>まで <ruby>がんばりましょう</ruby>！',
-          arti: "Mari berusaha keras sampai akhir!",
-          opsi: ["Berusaha sampai akhir", "Mulai dari awal", "Istirahat sebentar", "Cukup sampai di sini"],
-          jawaban: "Berusaha sampai akhir"
-        },
-        {
-          topik: "Kelulusan Ujian",
-          kalimat: '<ruby>試験<rt>しけん</rt></ruby>に ごうかく したいです。',
-          arti: "Saya ingin lulus ujian.",
-          opsi: ["Ingin lulus ujian", "Ujian dibatalkan", "Nilai kosong", "Salah ruangan"],
-          jawaban: "Ingin lulus ujian"
-        },
-        {
-          topik: "Ucapan Terima Kasih",
-          kalimat: 'これまで ありがとうございました。',
-          arti: "Terima kasih atas segalanya selama ini.",
-          opsi: ["Terima kasih selama ini", "Selamat datang kembali", "Mohon maaf lahir batin", "Sampai jumpa lusa"],
-          jawaban: "Terima kasih selama ini"
-        },
-        {
-          topik: "Siap Melangkah",
-          kalimat: '<ruby>新<rt>あたら</rt></ruby>しい <ruby>挑戦<rt>ちょうせん</rt></ruby>を はじめます。',
-          arti: "Memulai tantangan baru.",
-          opsi: ["Memulai tantangan baru", "Menutup buku", "Pulang kampung", "Mengulang kelas"],
-          jawaban: "Memulai tantangan baru"
-        }
+        ['<ruby>最後<rt>さいご</rt></ruby>まで <ruby>がんばりましょう</ruby>！', ["Berusaha sampai akhir", "Mulai dari awal", "Istirahat sebentar", "Cukup sampai di sini"], "Berusaha sampai akhir"],
+        ['<ruby>試験<rt>しけん</rt></ruby>に ごうかく したいです。', ["Ingin lulus ujian", "Ujian dibatalkan", "Nilai kosong", "Salah ruangan"], "Ingin lulus ujian"],
+        ['これまで ありがとうございました。', ["Terima kasih selama ini", "Selamat datang kembali", "Mohon maaf lahir batin", "Sampai jumpa lusa"], "Terima kasih selama ini"],
+        ['<ruby>新<rt>あたら</rt></ruby>しい <ruby>挑戦<rt>ちょうせん</rt></ruby>を はじめます。', ["Memulai tantangan baru", "Menutup buku", "Pulang kampung", "Mengulang kelas"], "Memulai tantangan baru"],
+        ['<ruby>夢<rt>ゆめ</rt></ruby>を かなえたいです。', ["Ingin mewujudkan mimpi", "Melupakan cita-cita", "Menyerah begitu saja", "Menunda harapan"], "Ingin mewujudkan mimpi"],
+        ['みんなで <ruby>応援<rt>おうえん</rt></ruby>しています。', ["Semua mendukungmu", "Tidak ada yang peduli", "Ditinggal sendirian", "Diabaikan semua"], "Semua mendukungmu"],
+        ['<ruby>次<rt>つぎ</rt></ruby>の ステップへ すすみます。', ["Melangkah ke tahap berikut", "Mundur ke belakang", "Berhenti selamanya", "Mengulang dari nol"], "Melangkah ke tahap berikut"],
+        ['<ruby>準備<rt>じゅんび</rt></ruby>が できました。', ["Persiapan sudah siap", "Belum mulai sama sekali", "Barang tertinggal", "Jadwal berantakan"], "Persiapan sudah siap"]
       ]
     };
+
+    function bangunBankSoalLengkap() {
+      const bank = {};
+      for (let bab = 1; bab <= 18; bab++) {
+        const listBab = TEMPLATES_PER_BAB[bab] || TEMPLATES_PER_BAB[1];
+        const items = [];
+        MODES.forEach((mode, mIdx) => {
+          listBab.forEach(([kalimat, opsi, jawaban], idx) => {
+            items.push({
+              id: `b${bab}_m${mIdx + 1}_q${idx + 1}`,
+              bab,
+              mode,
+              kalimat,
+              opsi,
+              jawaban
+            });
+          });
+        });
+        bank[bab] = items;
+      }
+      return bank;
+    }
+
+    const BANK_SOAL = bangunBankSoalLengkap();
 
     const defaultData = {
       nama: "",
@@ -870,12 +677,18 @@
       babAktif: 1,
       modeLatihan: MODES[0],
       furigana: true,
-      skorBab: {}
+      skorBab: {},
+      soalTerjawab: {}
     };
 
     let appData = loadLocal();
     let typingTimer = null;
     let soalAktif = null;
+    let isPlayingBgm = false;
+
+    const audioEl = document.getElementById("naruto-audio");
+    const selectOstEl = document.getElementById("select-ost");
+    const btnToggleBgmEl = document.getElementById("btn-toggle-bgm");
 
     function loadLocal() {
       try {
@@ -904,6 +717,85 @@
       sembunyikanStatusSync();
     }
 
+    function loadOstTrack(key) {
+      const src = OST_SOURCES[key] || OST_SOURCES.bluebird;
+      if (audioEl.src !== src) {
+        audioEl.src = src;
+        audioEl.load();
+      }
+    }
+
+    async function toggleBgm(forcePlay = null) {
+      const shouldPlay = forcePlay !== null ? forcePlay : !isPlayingBgm;
+      loadOstTrack(selectOstEl.value);
+      audioEl.volume = 0.45;
+
+      if (shouldPlay) {
+        try {
+          await audioEl.play();
+          isPlayingBgm = true;
+          btnToggleBgmEl.textContent = "Pause BGM";
+        } catch (_) {
+          isPlayingBgm = false;
+          btnToggleBgmEl.textContent = "Putar BGM";
+        }
+      } else {
+        audioEl.pause();
+        isPlayingBgm = false;
+        btnToggleBgmEl.textContent = "Putar BGM";
+      }
+    }
+
+    function mainkanEfekSuara(benar) {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const now = ctx.currentTime;
+
+        if (benar) {
+          [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = "triangle";
+            osc.frequency.setValueAtTime(freq, now + i * 0.08);
+            gain.gain.setValueAtTime(0.14, now + i * 0.08);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.08 + 0.18);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + i * 0.08);
+            osc.stop(now + i * 0.08 + 0.2);
+          });
+        } else {
+          [392.0, 349.23, 311.13].forEach((freq, i) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(freq, now + i * 0.14);
+            gain.gain.setValueAtTime(0.12, now + i * 0.14);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.14 + 0.24);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + i * 0.14);
+            osc.stop(now + i * 0.14 + 0.26);
+          });
+        }
+      } catch (_) {}
+    }
+
+    function munculkanConfettiHeboh() {
+      const warna = ["#22c55e", "#38bdf8", "#facc15", "#f97316", "#a855f7"];
+      for (let i = 0; i < 28; i++) {
+        const piece = document.createElement("div");
+        piece.className = "confetti-piece";
+        piece.style.left = Math.random() * 100 + "vw";
+        piece.style.background = warna[i % warna.length];
+        piece.style.animationDelay = (Math.random() * 0.25) + "s";
+        document.body.appendChild(piece);
+        setTimeout(() => piece.remove(), 1600);
+      }
+    }
+
     function acakArray(arr) {
       const hasil = [...arr];
       for (let i = hasil.length - 1; i > 0; i--) {
@@ -913,58 +805,121 @@
       return hasil;
     }
 
-    function ambilSoalAcak(bab, mode = appData.modeLatihan, hindariKalimat = "") {
-      const daftarBab = BANK_SOAL[bab] || BANK_SOAL[1];
-      let kandidat = daftarBab;
+    function getDaftarTerjawabKey(bab, mode) {
+      return `${bab}__${mode}`;
+    }
 
-      if (daftarBab.length > 1 && hindariKalimat) {
-        const saringan = daftarBab.filter((item) => item.kalimat !== hindariKalimat);
-        if (saringan.length > 0) {
-          kandidat = saringan;
-        }
-      }
-
-      const daftarAcak = acakArray(kandidat);
-      const pilihan = daftarAcak[0];
-
+    function getSoalBelumTerjawab(bab, mode) {
+      const semua = (BANK_SOAL[bab] || BANK_SOAL[1]).filter((item) => item.mode === mode);
+      const key = getDaftarTerjawabKey(bab, mode);
+      const terjawab = appData.soalTerjawab[key] || [];
       return {
-        ...pilihan,
-        mode,
-        opsiAcak: acakArray(pilihan.opsi)
+        semua,
+        sisa: semua.filter((item) => !terjawab.includes(item.id)),
+        terjawab
       };
     }
 
-    function renderSoalAktif(forceAcak = false) {
-      const hindari = forceAcak && soalAktif ? soalAktif.kalimat : "";
-      soalAktif = ambilSoalAcak(appData.babAktif, appData.modeLatihan, hindari);
+    function ambilSoalAcak(bab, mode) {
+      const { sisa } = getSoalBelumTerjawab(bab, mode);
+      if (sisa.length === 0) {
+        return null;
+      }
+      const acak = acakArray(sisa);
+      const terpilih = acak[0];
+      return {
+        ...terpilih,
+        opsiAcak: acakArray(terpilih.opsi)
+      };
+    }
 
-      const box = document.getElementById("kalimat-contoh");
-      const opsiContainer = document.getElementById("opsi-soal");
-      const feedbackEl = document.getElementById("feedback-soal");
+    function tandaiSoalTerjawab(soal) {
+      if (!soal) return;
+      const key = getDaftarTerjawabKey(soal.bab, soal.mode);
+      const daftar = new Set(appData.soalTerjawab[key] || []);
+      daftar.add(soal.id);
+      appData.soalTerjawab[key] = Array.from(daftar);
+      saveLocal();
+    }
 
-      feedbackEl.textContent = "";
-      box.innerHTML = `
-        <div class="soal-meta">Bab ${appData.babAktif} • ${appData.modeLatihan} • ${soalAktif.topik}</div>
-        <div>${soalAktif.kalimat}</div>
-        <div class="soal-arti">Arti / Panduan: ${soalAktif.arti}</div>
-      `;
+    function resetSoalBabDanMode(bab, mode) {
+      const key = getDaftarTerjawabKey(bab, mode);
+      appData.soalTerjawab[key] = [];
+      saveLocal();
+    }
 
-      opsiContainer.innerHTML = "";
-      soalAktif.opsiAcak.forEach((pilihanOpsi) => {
+    function renderHalamanSoal() {
+      const bab = appData.babAktif;
+      const mode = appData.modeLatihan;
+      const { semua, sisa } = getSoalBelumTerjawab(bab, mode);
+
+      document.getElementById("judul-soal-bab").textContent = `Bab ${bab} — ${mode}`;
+      document.getElementById("skor-input").value = appData.skorBab[bab] ?? 0;
+
+      const kalimatEl = document.getElementById("kalimat-soal");
+      const opsiEl = document.getElementById("opsi-soal");
+      const infoSisaEl = document.getElementById("info-sisa-soal");
+      const efekEl = document.getElementById("efek-jawaban");
+
+      efekEl.className = "efek-box";
+
+      if (sisa.length === 0) {
+        soalAktif = null;
+        infoSisaEl.textContent = `Selesai ${semua.length}/${semua.length}`;
+        kalimatEl.innerHTML = 'すべての もんだいを かんりょうしました！';
+        opsiEl.innerHTML = "";
+        efekEl.classList.add("efek-heboh");
+        efekEl.textContent = "YOSH!! Kabeh soal ing bab & metode iki wis rampung dijawab! Klik Reset Soal Bab Ini yen arep mbaleni.";
+        return;
+      }
+
+      const nomorKe = semua.length - sisa.length + 1;
+      infoSisaEl.textContent = `Soal ${nomorKe} / ${semua.length} (Sisa ${sisa.length})`;
+
+      soalAktif = ambilSoalAcak(bab, mode);
+      kalimatEl.innerHTML = soalAktif.kalimat;
+      opsiEl.innerHTML = "";
+      efekEl.textContent = "Pilih jawaban yang paling tepat.";
+
+      soalAktif.opsiAcak.forEach((opsi) => {
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = "opsi-btn secondary";
-        btn.textContent = pilihanOpsi;
+        btn.textContent = opsi;
         btn.addEventListener("click", () => {
-          if (pilihanOpsi === soalAktif.jawaban) {
-            feedbackEl.style.color = "var(--accent-2)";
-            feedbackEl.textContent = `Benar! (${soalAktif.jawaban})`;
+          const currentSoal = soalAktif;
+          if (!currentSoal) return;
+
+          opsiEl.querySelectorAll("button").forEach((b) => {
+            b.disabled = true;
+          });
+
+          tandaiSoalTerjawab(currentSoal);
+          const benar = opsi === currentSoal.jawaban;
+
+          efekEl.className = "efek-box " + (benar ? "efek-heboh" : "efek-sedih");
+
+          if (benar) {
+            const skorBaru = Math.min(100, (Number(appData.skorBab[bab]) || 0) + 10);
+            appData.skorBab[bab] = skorBaru;
+            document.getElementById("skor-input").value = skorBaru;
+            saveLocal();
+            mainkanEfekSuara(true);
+            munculkanConfettiHeboh();
+            efekEl.textContent = `HEBOH!! SUGOI!! Jawaban "${opsi}" TEPAT BANGET! (+10 poin)`;
+            kirimKeSpreadsheet(`jawab_benar_bab_${bab}`);
           } else {
-            feedbackEl.style.color = "var(--warn)";
-            feedbackEl.textContent = `Kurang tepat. Jawaban benar: ${soalAktif.jawaban}`;
+            mainkanEfekSuara(false);
+            efekEl.textContent = `HUWAA... SEDIH BANGET... Jawaban "${opsi}" kurang pas. Sing bener: "${currentSoal.jawaban}".`;
+            kirimKeSpreadsheet(`jawab_salah_bab_${bab}`);
           }
+
+          setTimeout(() => {
+            if (document.getElementById("page-soal").classList.contains("hidden")) return;
+            renderHalamanSoal();
+          }, 1250);
         });
-        opsiContainer.appendChild(btn);
+        opsiEl.appendChild(btn);
       });
     }
 
@@ -1011,18 +966,28 @@
     }
 
     function showPage(pageId) {
-      ["page-profil", "page-bab", "page-rekap"].forEach((id) => {
+      ["page-profil", "page-bab", "page-metode", "page-soal", "page-rekap"].forEach((id) => {
         document.getElementById(id).classList.toggle("hidden", id !== pageId);
       });
-      if (pageId === "page-rekap") {
+
+      if (pageId === "page-metode") {
+        document.getElementById("judul-metode-bab").textContent =
+          `Pilih Metode Belajar — Bab ${appData.babAktif}`;
+        renderModes();
+      } else if (pageId === "page-soal") {
+        renderHalamanSoal();
+      } else if (pageId === "page-rekap") {
         renderRekap();
       }
     }
 
     function renderFurigana() {
       document.body.classList.toggle("no-furigana", !appData.furigana);
-      document.getElementById("btn-furigana").textContent =
-        "Furigana: " + (appData.furigana ? "ON" : "OFF");
+      const label = "Furigana: " + (appData.furigana ? "ON" : "OFF");
+      const btnM = document.getElementById("btn-furigana-metode");
+      const btnS = document.getElementById("btn-furigana-soal");
+      if (btnM) btnM.textContent = label;
+      if (btnS) btnS.textContent = label;
     }
 
     function renderModes() {
@@ -1033,7 +998,7 @@
       });
     }
 
-    function renderBab() {
+    function renderBabGrid() {
       const grid = document.getElementById("bab-grid");
       grid.innerHTML = "";
 
@@ -1044,16 +1009,12 @@
         btn.className = "bab-btn " + (appData.babAktif === bab ? "" : "secondary");
         btn.addEventListener("click", () => {
           appData.babAktif = bab;
-          renderBab();
+          renderBabGrid();
           kirimKeSpreadsheet("pilih_bab_" + bab);
+          showPage("page-metode");
         });
         grid.appendChild(btn);
       }
-
-      document.getElementById("judul-bab").textContent = "Bab " + appData.babAktif;
-      document.getElementById("skor-input").value = appData.skorBab[appData.babAktif] ?? 0;
-      renderModes();
-      renderSoalAktif(true);
     }
 
     function renderRekap() {
@@ -1073,9 +1034,21 @@
       document.getElementById("telepon").value = appData.telepon;
       document.getElementById("tujuan").value = appData.tujuan;
 
+      loadOstTrack(selectOstEl.value);
       sembunyikanStatusSync();
       renderFurigana();
-      renderBab();
+      renderBabGrid();
+
+      btnToggleBgmEl.addEventListener("click", () => {
+        toggleBgm();
+      });
+
+      selectOstEl.addEventListener("change", async () => {
+        loadOstTrack(selectOstEl.value);
+        if (isPlayingBgm) {
+          await toggleBgm(true);
+        }
+      });
 
       document.getElementById("nama").addEventListener("input", (e) => {
         appData.nama = e.target.value.trim();
@@ -1096,11 +1069,13 @@
         const jeneng = appData.nama || "Teman";
         document.getElementById("pesan-semangat").textContent =
           `Semangat ${jeneng} (${appData.tujuan})! 一緒にがんばりましょう！`;
-        await kirimKeSpreadsheet("mulai_belajar");
+        toggleBgm(true);
+        await kirimKeSpreadsheet("submit_profil_pilih_bab");
         showPage("page-bab");
       });
 
       document.getElementById("btn-ke-bab").addEventListener("click", () => {
+        toggleBgm(true);
         showPage("page-bab");
         kirimKeSpreadsheet("buka_daftar_bab");
       });
@@ -1110,31 +1085,47 @@
         kirimKeSpreadsheet("buka_rekap_skor");
       });
 
+      document.getElementById("btn-kembali-profil").addEventListener("click", () => {
+        showPage("page-profil");
+      });
+
       document.getElementById("btn-lihat-skor-bab").addEventListener("click", () => {
         showPage("page-rekap");
       });
 
-      document.getElementById("btn-kembali-bab").addEventListener("click", () => {
+      document.getElementById("btn-kembali-ke-bab").addEventListener("click", () => {
         showPage("page-bab");
       });
 
-      document.getElementById("btn-furigana").addEventListener("click", async () => {
+      document.getElementById("btn-ganti-metode").addEventListener("click", () => {
+        showPage("page-metode");
+      });
+
+      document.getElementById("btn-kembali-bab-rekap").addEventListener("click", () => {
+        showPage("page-bab");
+      });
+
+      const handleToggleFurigana = async () => {
         appData.furigana = !appData.furigana;
         renderFurigana();
         await kirimKeSpreadsheet("toggle_furigana");
-      });
+      };
 
-      document.getElementById("btn-acak-soal").addEventListener("click", () => {
-        renderSoalAktif(true);
-      });
+      document.getElementById("btn-furigana-metode").addEventListener("click", handleToggleFurigana);
+      document.getElementById("btn-furigana-soal").addEventListener("click", handleToggleFurigana);
 
       document.querySelectorAll(".mode-btn").forEach((btn) => {
         btn.addEventListener("click", async () => {
           appData.modeLatihan = btn.dataset.mode;
           renderModes();
-          renderSoalAktif(true);
-          await kirimKeSpreadsheet("pilih_mode");
+          await kirimKeSpreadsheet("pilih_metode");
+          showPage("page-soal");
         });
+      });
+
+      document.getElementById("btn-reset-soal-bab").addEventListener("click", () => {
+        resetSoalBabDanMode(appData.babAktif, appData.modeLatihan);
+        renderHalamanSoal();
       });
 
       document.getElementById("skor-input").addEventListener("change", (e) => {
@@ -1148,7 +1139,7 @@
         const val = Math.max(0, Math.min(100, Number(document.getElementById("skor-input").value) || 0));
         appData.skorBab[appData.babAktif] = val;
         await kirimKeSpreadsheet("simpan_keluar_bab_" + appData.babAktif);
-        showPage("page-profil");
+        showPage("page-bab");
       });
 
       document.getElementById("btn-simpan-skor").addEventListener("click", async () => {

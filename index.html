@@ -400,19 +400,18 @@
     const SPREADSHEET_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbzqASVISXyJTqvJKP0YpvEwMVG8Vipulst18S_UMvOcpk4zpMHUioJGq7pbgE9k_xrD/exec";
     const LOCAL_KEY = "irodori_a1_realtime_v3";
 
-    // 10 Lagu OST Naruto (format audio asli MP3/OGG, bukan MIDI)
-    // Ganti URL di tiap item dengan link MP3 lagu OST Naruto asli milikmu jika link publik tidak merespons
+    // 10 lagu OST Naruto asli (MP3): slot 1 langsung menunjuk ke ./ost1.mp3 di repositori
     const NARUTO_OST_10 = [
-      { judul: "1. Rocks — Hound Dog", url: "https://files.catbox.moe/naruto_ost_01_rocks.mp3" },
-      { judul: "2. Haruka Kanata — Asian Kung-Fu Generation", url: "https://files.catbox.moe/naruto_ost_02_haruka_kanata.mp3" },
-      { judul: "3. Kanashimi wo Yasashisa ni — Little by Little", url: "https://files.catbox.moe/naruto_ost_03_kanashimi.mp3" },
-      { judul: "4. GO!!! — FLOW", url: "https://files.catbox.moe/naruto_ost_04_go.mp3" },
-      { judul: "5. Blue Bird — Ikimonogakari", url: "https://files.catbox.moe/naruto_ost_05_blue_bird.mp3" },
-      { judul: "6. Closer — Joe Inoue", url: "https://files.catbox.moe/naruto_ost_06_closer.mp3" },
-      { judul: "7. Sign — FLOW", url: "https://files.catbox.moe/naruto_ost_07_sign.mp3" },
-      { judul: "8. Silhouette — KANA-BOON", url: "https://files.catbox.moe/naruto_ost_08_silhouette.mp3" },
-      { judul: "9. Sadness and Sorrow — Toshio Masuda", url: "https://files.catbox.moe/naruto_ost_09_sadness_and_sorrow.mp3" },
-      { judul: "10. Raising Fighting Spirit — Toshio Masuda", url: "https://files.catbox.moe/naruto_ost_10_raising_fighting_spirit.mp3" }
+      { judul: "1. OST Naruto 1 (ost1.mp3)", url: "./ost1.mp3" },
+      { judul: "2. OST Naruto 2 (ost2.mp3)", url: "./ost2.mp3" },
+      { judul: "3. OST Naruto 3 (ost3.mp3)", url: "./ost3.mp3" },
+      { judul: "4. OST Naruto 4 (ost4.mp3)", url: "./ost4.mp3" },
+      { judul: "5. OST Naruto 5 (ost5.mp3)", url: "./ost5.mp3" },
+      { judul: "6. OST Naruto 6 (ost6.mp3)", url: "./ost6.mp3" },
+      { judul: "7. OST Naruto 7 (ost7.mp3)", url: "./ost7.mp3" },
+      { judul: "8. OST Naruto 8 (ost8.mp3)", url: "./ost8.mp3" },
+      { judul: "9. OST Naruto 9 (ost9.mp3)", url: "./ost9.mp3" },
+      { judul: "10. OST Naruto 10 (ost10.mp3)", url: "./ost10.mp3" }
     ];
 
     const MODES = [
@@ -667,7 +666,7 @@
       appData.trackIndex = safeIdx;
       saveLocal();
       const track = NARUTO_OST_10[safeIdx];
-      if (audioPlayer.src !== track.url) {
+      if (audioPlayer.src !== new URL(track.url, window.location.href).href) {
         audioPlayer.src = track.url;
         audioPlayer.load();
       }
@@ -675,14 +674,19 @@
 
     async function putarOstOtomatis() {
       if (!NARUTO_OST_10.length) return;
-      setTrackByIndex(appData.trackIndex || 0);
-      audioPlayer.volume = 0.45;
+      if (failedAttempts >= NARUTO_OST_10.length) {
+        setTrackByIndex(0);
+        failedAttempts = 0;
+      } else {
+        setTrackByIndex(appData.trackIndex || 0);
+      }
+      audioPlayer.volume = 0.5;
       try {
         await audioPlayer.play();
         ostUnlocked = true;
         failedAttempts = 0;
       } catch (_) {
-        // Jika autoplay diblokir browser sebelum interaksi, akan dipicu otomatis saat sentuhan/klik pertama
+        // Akan otomatis dicoba lagi begitu ada klik/sentuhan pertama pengguna
       }
     }
 
@@ -697,10 +701,8 @@
     }
 
     audioPlayer.addEventListener("ended", () => {
-      putarOstOtomatis();
-      setTrackByIndex((appData.trackIndex || 0) + 1);
-      audioPlayer.src = NARUTO_OST_10[appData.trackIndex].url;
-      audioPlayer.load();
+      const nextIdx = ((appData.trackIndex || 0) + 1) % NARUTO_OST_10.length;
+      setTrackByIndex(nextIdx);
       audioPlayer.play().catch(() => {});
     });
 
@@ -710,10 +712,7 @@
         return;
       }
       const nextIdx = ((appData.trackIndex || 0) + 1) % NARUTO_OST_10.length;
-      appData.trackIndex = nextIdx;
-      saveLocal();
-      audioPlayer.src = NARUTO_OST_10[nextIdx].url;
-      audioPlayer.load();
+      setTrackByIndex(nextIdx);
       audioPlayer.play().catch(() => {});
     });
 

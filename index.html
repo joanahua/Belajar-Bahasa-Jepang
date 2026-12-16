@@ -315,14 +315,18 @@
       localStorage.setItem(LOCAL_KEY, JSON.stringify(appData));
     }
 
-    function setStatus(msg, isWarn = false) {
+    function sembunyikanStatusSync() {
       ["status-profil", "status-bab", "status-rekap"].forEach((id) => {
         const el = document.getElementById(id);
         if (el) {
-          el.textContent = msg;
-          el.classList.toggle("warn", isWarn);
+          el.textContent = "";
+          el.classList.remove("warn");
         }
       });
+    }
+
+    function setStatus(msg, isWarn = false) {
+      sembunyikanStatusSync();
     }
 
     async function kirimKeSpreadsheet(eventName = "realtime_update") {
@@ -432,6 +436,7 @@
       document.getElementById("telepon").value = appData.telepon;
       document.getElementById("tujuan").value = appData.tujuan;
 
+      sembunyikanStatusSync();
       renderFurigana();
       renderBab();
 

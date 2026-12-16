@@ -38,40 +38,6 @@
       position: relative;
     }
 
-    .top-bgm-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 14px;
-      margin-bottom: 14px;
-    }
-
-    .bgm-info {
-      font-size: 13px;
-      color: var(--muted);
-    }
-
-    .bgm-info strong {
-      color: var(--accent);
-    }
-
-    .bgm-controls {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-    }
-
-    .bgm-btn {
-      width: auto;
-      padding: 7px 12px;
-      font-size: 13px;
-    }
-
     .card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -318,22 +284,7 @@
 </head>
 <body>
   <div class="wrap">
-    <!-- BAR BACKSOUND OST NARUTO ASLI -->
-    <div class="top-bgm-bar">
-      <div class="bgm-info">
-        BGM: <strong>Naruto OST — Blue Bird / Sadness and Sorrow (Original Audio)</strong>
-      </div>
-      <div class="bgm-controls">
-        <select id="select-ost" class="bgm-btn" style="padding:7px 10px;">
-          <option value="bluebird">OST 1: Blue Bird (Semangat)</option>
-          <option value="haruka">OST 2: Haruka Kanata (Enerjik)</option>
-          <option value="sadness">OST 3: Sadness and Sorrow (Syok/Sedih)</option>
-        </select>
-        <button id="btn-toggle-bgm" class="bgm-btn" type="button">Putar BGM</button>
-      </div>
-    </div>
-
-    <audio id="naruto-audio" loop preload="auto"></audio>
+    <audio id="naruto-ost-player" preload="auto"></audio>
 
     <!-- HALAMAN 1: PROFIL & TUJUAN -->
     <section id="page-profil" class="card">
@@ -447,14 +398,22 @@
 
   <script>
     const SPREADSHEET_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbzqASVISXyJTqvJKP0YpvEwMVG8Vipulst18S_UMvOcpk4zpMHUioJGq7pbgE9k_xrD/exec";
-    const LOCAL_KEY = "irodori_a1_realtime_v2";
+    const LOCAL_KEY = "irodori_a1_realtime_v3";
 
-    // Sumber audio lagu asli (bukan MIDI); bisa diganti URL MP3/OGG lagu OST Naruto asli milikmu sendiri
-    const OST_SOURCES = {
-      bluebird: "https://files.catbox.moe/9s4r2x.mp3",
-      haruka: "https://files.catbox.moe/6c9f1p.mp3",
-      sadness: "https://files.catbox.moe/3m7k8v.mp3"
-    };
+    // 10 Lagu OST Naruto (format audio asli MP3/OGG, bukan MIDI)
+    // Ganti URL di tiap item dengan link MP3 lagu OST Naruto asli milikmu jika link publik tidak merespons
+    const NARUTO_OST_10 = [
+      { judul: "1. Rocks — Hound Dog", url: "https://files.catbox.moe/naruto_ost_01_rocks.mp3" },
+      { judul: "2. Haruka Kanata — Asian Kung-Fu Generation", url: "https://files.catbox.moe/naruto_ost_02_haruka_kanata.mp3" },
+      { judul: "3. Kanashimi wo Yasashisa ni — Little by Little", url: "https://files.catbox.moe/naruto_ost_03_kanashimi.mp3" },
+      { judul: "4. GO!!! — FLOW", url: "https://files.catbox.moe/naruto_ost_04_go.mp3" },
+      { judul: "5. Blue Bird — Ikimonogakari", url: "https://files.catbox.moe/naruto_ost_05_blue_bird.mp3" },
+      { judul: "6. Closer — Joe Inoue", url: "https://files.catbox.moe/naruto_ost_06_closer.mp3" },
+      { judul: "7. Sign — FLOW", url: "https://files.catbox.moe/naruto_ost_07_sign.mp3" },
+      { judul: "8. Silhouette — KANA-BOON", url: "https://files.catbox.moe/naruto_ost_08_silhouette.mp3" },
+      { judul: "9. Sadness and Sorrow — Toshio Masuda", url: "https://files.catbox.moe/naruto_ost_09_sadness_and_sorrow.mp3" },
+      { judul: "10. Raising Fighting Spirit — Toshio Masuda", url: "https://files.catbox.moe/naruto_ost_10_raising_fighting_spirit.mp3" }
+    ];
 
     const MODES = [
       "1. Pilihan Ganda",
@@ -678,17 +637,17 @@
       modeLatihan: MODES[0],
       furigana: true,
       skorBab: {},
-      soalTerjawab: {}
+      soalTerjawab: {},
+      trackIndex: 0
     };
 
     let appData = loadLocal();
     let typingTimer = null;
     let soalAktif = null;
-    let isPlayingBgm = false;
+    let ostUnlocked = false;
+    let failedAttempts = 0;
 
-    const audioEl = document.getElementById("naruto-audio");
-    const selectOstEl = document.getElementById("select-ost");
-    const btnToggleBgmEl = document.getElementById("btn-toggle-bgm");
+    const audioPlayer = document.getElementById("naruto-ost-player");
 
     function loadLocal() {
       try {
@@ -703,6 +662,61 @@
       localStorage.setItem(LOCAL_KEY, JSON.stringify(appData));
     }
 
+    function setTrackByIndex(idx) {
+      const safeIdx = ((idx % NARUTO_OST_10.length) + NARUTO_OST_10.length) % NARUTO_OST_10.length;
+      appData.trackIndex = safeIdx;
+      saveLocal();
+      const track = NARUTO_OST_10[safeIdx];
+      if (audioPlayer.src !== track.url) {
+        audioPlayer.src = track.url;
+        audioPlayer.load();
+      }
+    }
+
+    async function putarOstOtomatis() {
+      if (!NARUTO_OST_10.length) return;
+      setTrackByIndex(appData.trackIndex || 0);
+      audioPlayer.volume = 0.45;
+      try {
+        await audioPlayer.play();
+        ostUnlocked = true;
+        failedAttempts = 0;
+      } catch (_) {
+        // Jika autoplay diblokir browser sebelum interaksi, akan dipicu otomatis saat sentuhan/klik pertama
+      }
+    }
+
+    function pasangAutoplayUnlockListeners() {
+      const unlockHandler = async () => {
+        if (ostUnlocked && !audioPlayer.paused) return;
+        await putarOstOtomatis();
+      };
+      ["pointerdown", "click", "keydown", "touchstart"].forEach((evtName) => {
+        document.addEventListener(evtName, unlockHandler, { passive: true });
+      });
+    }
+
+    audioPlayer.addEventListener("ended", () => {
+      putarOstOtomatis();
+      setTrackByIndex((appData.trackIndex || 0) + 1);
+      audioPlayer.src = NARUTO_OST_10[appData.trackIndex].url;
+      audioPlayer.load();
+      audioPlayer.play().catch(() => {});
+    });
+
+    audioPlayer.addEventListener("error", () => {
+      failedAttempts += 1;
+      if (failedAttempts >= NARUTO_OST_10.length) {
+        return;
+      }
+      const nextIdx = ((appData.trackIndex || 0) + 1) % NARUTO_OST_10.length;
+      appData.trackIndex = nextIdx;
+      saveLocal();
+      audioPlayer.src = NARUTO_OST_10[nextIdx].url;
+      audioPlayer.load();
+      audioPlayer.play().catch(() => {});
+    });
+
     function sembunyikanStatusSync() {
       ["status-profil", "status-bab", "status-rekap"].forEach((id) => {
         const el = document.getElementById(id);
@@ -715,35 +729,6 @@
 
     function setStatus(msg, isWarn = false) {
       sembunyikanStatusSync();
-    }
-
-    function loadOstTrack(key) {
-      const src = OST_SOURCES[key] || OST_SOURCES.bluebird;
-      if (audioEl.src !== src) {
-        audioEl.src = src;
-        audioEl.load();
-      }
-    }
-
-    async function toggleBgm(forcePlay = null) {
-      const shouldPlay = forcePlay !== null ? forcePlay : !isPlayingBgm;
-      loadOstTrack(selectOstEl.value);
-      audioEl.volume = 0.45;
-
-      if (shouldPlay) {
-        try {
-          await audioEl.play();
-          isPlayingBgm = true;
-          btnToggleBgmEl.textContent = "Pause BGM";
-        } catch (_) {
-          isPlayingBgm = false;
-          btnToggleBgmEl.textContent = "Putar BGM";
-        }
-      } else {
-        audioEl.pause();
-        isPlayingBgm = false;
-        btnToggleBgmEl.textContent = "Putar BGM";
-      }
     }
 
     function mainkanEfekSuara(benar) {
@@ -869,7 +854,7 @@
         kalimatEl.innerHTML = 'すべての もんだいを かんりょうしました！';
         opsiEl.innerHTML = "";
         efekEl.classList.add("efek-heboh");
-        efekEl.textContent = "YOSH!! Kabeh soal ing bab & metode iki wis rampung dijawab! Klik Reset Soal Bab Ini yen arep mbaleni.";
+        efekEl.textContent = "KEREN BANGET!! Semua soal pada bab dan metode ini sudah selesai dijawab! Klik Reset Soal Bab Ini jika ingin mengulang.";
         return;
       }
 
@@ -906,11 +891,11 @@
             saveLocal();
             mainkanEfekSuara(true);
             munculkanConfettiHeboh();
-            efekEl.textContent = `HEBOH!! SUGOI!! Jawaban "${opsi}" TEPAT BANGET! (+10 poin)`;
+            efekEl.textContent = `MANTAP!! SUGOI!! Jawaban "${opsi}" TEPAT SEKALI! (+10 poin)`;
             kirimKeSpreadsheet(`jawab_benar_bab_${bab}`);
           } else {
             mainkanEfekSuara(false);
-            efekEl.textContent = `HUWAA... SEDIH BANGET... Jawaban "${opsi}" kurang pas. Sing bener: "${currentSoal.jawaban}".`;
+            efekEl.textContent = `YAH... SEDIH NIH... Jawaban "${opsi}" kurang tepat. Jawaban yang benar: "${currentSoal.jawaban}".`;
             kirimKeSpreadsheet(`jawab_salah_bab_${bab}`);
           }
 
@@ -1034,21 +1019,11 @@
       document.getElementById("telepon").value = appData.telepon;
       document.getElementById("tujuan").value = appData.tujuan;
 
-      loadOstTrack(selectOstEl.value);
       sembunyikanStatusSync();
       renderFurigana();
       renderBabGrid();
-
-      btnToggleBgmEl.addEventListener("click", () => {
-        toggleBgm();
-      });
-
-      selectOstEl.addEventListener("change", async () => {
-        loadOstTrack(selectOstEl.value);
-        if (isPlayingBgm) {
-          await toggleBgm(true);
-        }
-      });
+      pasangAutoplayUnlockListeners();
+      putarOstOtomatis();
 
       document.getElementById("nama").addEventListener("input", (e) => {
         appData.nama = e.target.value.trim();
@@ -1066,21 +1041,22 @@
       });
 
       document.getElementById("btn-mulai").addEventListener("click", async () => {
-        const jeneng = appData.nama || "Teman";
+        const namaUser = appData.nama || "Teman";
         document.getElementById("pesan-semangat").textContent =
-          `Semangat ${jeneng} (${appData.tujuan})! 一緒にがんばりましょう！`;
-        toggleBgm(true);
+          `Semangat ${namaUser} (${appData.tujuan})! 一緒にがんばりましょう！`;
+        await putarOstOtomatis();
         await kirimKeSpreadsheet("submit_profil_pilih_bab");
         showPage("page-bab");
       });
 
-      document.getElementById("btn-ke-bab").addEventListener("click", () => {
-        toggleBgm(true);
+      document.getElementById("btn-ke-bab").addEventListener("click", async () => {
+        await putarOstOtomatis();
         showPage("page-bab");
         kirimKeSpreadsheet("buka_daftar_bab");
       });
 
-      document.getElementById("btn-ke-rekap").addEventListener("click", () => {
+      document.getElementById("btn-ke-rekap").addEventListener("click", async () => {
+        await putarOstOtomatis();
         showPage("page-rekap");
         kirimKeSpreadsheet("buka_rekap_skor");
       });
@@ -1118,6 +1094,7 @@
         btn.addEventListener("click", async () => {
           appData.modeLatihan = btn.dataset.mode;
           renderModes();
+          await putarOstOtomatis();
           await kirimKeSpreadsheet("pilih_metode");
           showPage("page-soal");
         });

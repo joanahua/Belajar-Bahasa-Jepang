@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>にほんごを べんきょうしましょう — Irodori A1</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: #111827;
+      --card-2: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #22c55e;
+      --warn: #f59e0b;
+      --border: #273549;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      padding: 16px;
+      line-height: 1.5;
+    }
+
+    .wrap {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+
+    .subcard {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-top: 14px;
+    }
+
+    h1, h2, h3, p {
+      margin-top: 0;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    label {
+      display: block;
+      margin-top: 12px;
+      margin-bottom: 5px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    input, select, button {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 15px;
+    }
+
+    button {
+      cursor: pointer;
+      background: var(--accent);
+      color: #062538;
+      font-weight: 700;
+      border: none;
+      transition: opacity 0.15s ease;
+    }
+
+    button:hover {
+      opacity: 0.92;
+    }
+
+    button.secondary {
+      background: #283548;
+      color: var(--text);
+      border: 1px solid #3b4d68;
+    }
+
+    button.active-pill {
+      background: var(--accent-2);
+      color: #052e16;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .bab-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .bab-btn {
+      padding: 10px 6px;
+      font-size: 13px;
+    }
+
+    .status {
+      margin-top: 10px;
+      font-size: 13px;
+      color: var(--accent-2);
+      min-height: 20px;
+    }
+
+    .status.warn {
+      color: var(--warn);
+    }
+
+    .kalimat-box {
+      background: var(--bg);
+      border: 1px dashed #3b4d68;
+      border-radius: 10px;
+      padding: 14px;
+      margin: 12px 0;
+      font-size: 18px;
+    }
+
+    ruby rt {
+      font-size: 0.65em;
+      color: var(--accent);
+    }
+
+    .no-furigana rt {
+      display: none;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+    }
+
+    th, td {
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      font-size: 14px;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+      padding: 16px 0 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- HALAMAN 1: PROFIL & TUJUAN -->
+    <section id="page-profil" class="card">
+      <h1>にほんごを べんきょうしましょう — Irodori A1</h1>
+      <p class="muted">
+        Latihan untuk beginner N5. Isi data singkat dulu yuk sebelum mulai latihan Bab 1 sampai Bab 18 (Irodori A1), がんばってください。
+      </p>
+
+      <label for="nama">Nama Panggilan</label>
+      <input id="nama" type="text" placeholder="Contoh: Joan" />
+
+      <label for="telepon">No telepon (untuk menerima update)</label>
+      <input id="telepon" type="tel" placeholder="Contoh: 08xxxxxxxxxx" />
+
+      <label for="tujuan">Tujuan Belajar</label>
+      <select id="tujuan">
+        <option value="Kerja di Jepang (SSW / JFT)">Kerja di Jepang (SSW / JFT)</option>
+        <option value="Percakapan Sehari-hari (Kaiwa)">Percakapan Sehari-hari (Kaiwa)</option>
+        <option value="Persiapan Dasar Bahasa Jepang">Persiapan Dasar Bahasa Jepang</option>
+      </select>
+
+      <div class="grid-3">
+        <button id="btn-mulai" type="button">Mulai &amp; Terima Semangat</button>
+        <button id="btn-ke-bab" class="secondary" type="button">Lanjut ke Pilihan Bab (1–18)</button>
+        <button id="btn-ke-rekap" class="secondary" type="button">Lihat Skor Bab</button>
+      </div>
+
+      <div id="pesan-semangat" class="status"></div>
+      <div id="status-profil" class="status"></div>
+    </section>
+
+    <!-- HALAMAN 2: PILIH BAB & LATIHAN -->
+    <section id="page-bab" class="card hidden">
+      <div class="grid-2">
+        <button id="btn-furigana" class="secondary" type="button">Furigana: ON</button>
+        <button id="btn-lihat-skor-bab" class="secondary" type="button">Lihat Skor Tiap Bab</button>
+      </div>
+
+      <h2 style="margin-top:16px;">Pilih Bab (1–18)</h2>
+      <p class="muted">Klik angka bab untuk masuk.</p>
+      <div id="bab-grid" class="bab-grid"></div>
+
+      <div class="subcard">
+        <h3 id="judul-bab">Bab 1</h3>
+        <div id="kalimat-contoh" class="kalimat-box">
+          <ruby>私<rt>わたし</rt></ruby>は <ruby>学生<rt>がくせい</rt></ruby>です。
+        </div>
+
+        <label>Mode Latihan</label>
+        <div id="mode-list" class="grid-2" style="margin-top:6px;">
+          <button type="button" class="mode-btn secondary" data-mode="1. Pilihan Ganda">1. Pilihan Ganda</button>
+          <button type="button" class="mode-btn secondary" data-mode="2. Writing">2. Writing</button>
+          <button type="button" class="mode-btn secondary" data-mode="3. Listening">3. Listening</button>
+          <button type="button" class="mode-btn secondary" data-mode="4. Speaking (AI)">4. Speaking (AI)</button>
+        </div>
+
+        <label for="skor-input">Skor Bab Aktif (0–100)</label>
+        <input id="skor-input" type="number" min="0" max="100" step="1" />
+
+        <div class="grid-2">
+          <button id="btn-simpan-keluar" type="button">Simpan &amp; Keluar Bab</button>
+          <button id="btn-simpan-skor" class="secondary" type="button">Simpan &amp; Lihat Skor</button>
+        </div>
+
+        <div id="status-bab" class="status"></div>
+      </div>
+    </section>
+
+    <!-- HALAMAN 3: REKAP SKOR -->
+    <section id="page-rekap" class="card hidden">
+      <h2>Rekap Skor Tiap Bab (Bab 1–18)</h2>
+      <p class="muted">Skor dihitung dari 4 mode (Pilihan Ganda, Writing, Listening, Speaking AI).</p>
+      <button id="btn-kembali-bab" class="secondary" type="button">Kembali ke Bab</button>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Bab</th>
+            <th>Skor</th>
+          </tr>
+        </thead>
+        <tbody id="rekap-tbody"></tbody>
+      </table>
+      <div id="status-rekap" class="status"></div>
+    </section>
+
+    <footer>MADE BY JOAN F.</footer>
+  </div>
+
+  <script>
+    const SPREADSHEET_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbzqASVISXyJTqvJKP0YpvEwMVG8Vipulst18S_UMvOcpk4zpMHUioJGq7pbgE9k_xrD/exec";
+    const LOCAL_KEY = "irodori_a1_realtime_v1";
+
+    const MODES = [
+      "1. Pilihan Ganda",
+      "2. Writing",
+      "3. Listening",
+      "4. Speaking (AI)"
+    ];
+
+    const CONTOH_BAB = {
+      1: '<ruby>私<rt>わたし</rt></ruby>は <ruby>学生<rt>がくせい</rt></ruby>です。',
+      2: 'これ<ruby>いくら<rt>いくら</rt></ruby>ですか？',
+      3: '<ruby>今<rt>いま</rt></ruby> <ruby>何時<rt>なんじ</rt></ruby>ですか？'
+    };
+
+    const defaultData = {
+      nama: "",
+      telepon: "",
+      tujuan: "Kerja di Jepang (SSW / JFT)",
+      babAktif: 1,
+      modeLatihan: MODES[0],
+      furigana: true,
+      skorBab: {}
+    };
+
+    let appData = loadLocal();
+    let typingTimer = null;
+
+    function loadLocal() {
+      try {
+        const raw = localStorage.getItem(LOCAL_KEY);
+        return raw ? { ...defaultData, ...JSON.parse(raw) } : { ...defaultData };
+      } catch (_) {
+        return { ...defaultData };
+      }
+    }
+
+    function saveLocal() {
+      localStorage.setItem(LOCAL_KEY, JSON.stringify(appData));
+    }
+
+    function setStatus(msg, isWarn = false) {
+      ["status-profil", "status-bab", "status-rekap"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.textContent = msg;
+          el.classList.toggle("warn", isWarn);
+        }
+      });
+    }
+
+    async function kirimKeSpreadsheet(eventName = "realtime_update") {
+      saveLocal();
+
+      if (!SPREADSHEET_WEBHOOK_URL || SPREADSHEET_WEBHOOK_URL.includes("GANTI_URL_WEB_APP")) {
+        setStatus("Tersimpan di browser. Isi SPREADSHEET_WEBHOOK_URL dulu untuk sync real-time ke Sheet.", true);
+        return;
+      }
+
+      setStatus("Mengirim data real-time ke Spreadsheet...");
+
+      const payload = {
+        event: eventName,
+        nama: appData.nama,
+        telepon: appData.telepon,
+        tujuan: appData.tujuan,
+        babAktif: appData.babAktif,
+        modeLatihan: appData.modeLatihan,
+        furigana: appData.furigana,
+        skorBab: appData.skorBab
+      };
+
+      try {
+        await fetch(SPREADSHEET_WEBHOOK_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        setStatus("Tersinkron ke Spreadsheet (" + new Date().toLocaleTimeString("id-ID") + ").", false);
+      } catch (err) {
+        setStatus("Gagal kirim ke Spreadsheet. Data tetap aman di lokal.", true);
+      }
+    }
+
+    function syncDebounced(eventName = "typing_update") {
+      saveLocal();
+      clearTimeout(typingTimer);
+      typingTimer = setTimeout(() => {
+        kirimKeSpreadsheet(eventName);
+      }, 600);
+    }
+
+    function showPage(pageId) {
+      ["page-profil", "page-bab", "page-rekap"].forEach((id) => {
+        document.getElementById(id).classList.toggle("hidden", id !== pageId);
+      });
+      if (pageId === "page-rekap") {
+        renderRekap();
+      }
+    }
+
+    function renderFurigana() {
+      document.body.classList.toggle("no-furigana", !appData.furigana);
+      document.getElementById("btn-furigana").textContent =
+        "Furigana: " + (appData.furigana ? "ON" : "OFF");
+    }
+
+    function renderModes() {
+      document.querySelectorAll(".mode-btn").forEach((btn) => {
+        const active = btn.dataset.mode === appData.modeLatihan;
+        btn.classList.toggle("active-pill", active);
+        btn.classList.toggle("secondary", !active);
+      });
+    }
+
+    function renderBab() {
+      const grid = document.getElementById("bab-grid");
+      grid.innerHTML = "";
+
+      for (let bab = 1; bab <= 18; bab++) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = "Bab " + bab;
+        btn.className = "bab-btn " + (appData.babAktif === bab ? "" : "secondary");
+        btn.addEventListener("click", () => {
+          appData.babAktif = bab;
+          renderBab();
+          kirimKeSpreadsheet("pilih_bab_" + bab);
+        });
+        grid.appendChild(btn);
+      }
+
+      document.getElementById("judul-bab").textContent = "Bab " + appData.babAktif;
+      document.getElementById("kalimat-contoh").innerHTML =
+        CONTOH_BAB[appData.babAktif] ||
+        '<ruby>がんばって<rt>がんばって</rt></ruby> <ruby>練習<rt>れんしゅう</rt></ruby>しましょう！ (Bab ' + appData.babAktif + ')';
+      document.getElementById("skor-input").value = appData.skorBab[appData.babAktif] ?? 0;
+      renderModes();
+    }
+
+    function renderRekap() {
+      const tbody = document.getElementById("rekap-tbody");
+      tbody.innerHTML = "";
+
+      for (let bab = 1; bab <= 18; bab++) {
+        const tr = document.createElement("tr");
+        const nilai = appData.skorBab[bab];
+        tr.innerHTML = `<td>Bab ${bab}</td><td>${nilai !== undefined ? nilai : "-"}</td>`;
+        tbody.appendChild(tr);
+      }
+    }
+
+    function init() {
+      document.getElementById("nama").value = appData.nama;
+      document.getElementById("telepon").value = appData.telepon;
+      document.getElementById("tujuan").value = appData.tujuan;
+
+      renderFurigana();
+      renderBab();
+
+      document.getElementById("nama").addEventListener("input", (e) => {
+        appData.nama = e.target.value.trim();
+        syncDebounced("edit_nama");
+      });
+
+      document.getElementById("telepon").addEventListener("input", (e) => {
+        appData.telepon = e.target.value.trim();
+        syncDebounced("edit_telepon");
+      });
+
+      document.getElementById("tujuan").addEventListener("change", (e) => {
+        appData.tujuan = e.target.value;
+        kirimKeSpreadsheet("ganti_tujuan");
+      });
+
+      document.getElementById("btn-mulai").addEventListener("click", async () => {
+        const jeneng = appData.nama || "Teman";
+        document.getElementById("pesan-semangat").textContent =
+          `Semangat ${jeneng} (${appData.tujuan})! 一緒にがんばりましょう！`;
+        await kirimKeSpreadsheet("mulai_belajar");
+        showPage("page-bab");
+      });
+
+      document.getElementById("btn-ke-bab").addEventListener("click", () => {
+        showPage("page-bab");
+        kirimKeSpreadsheet("buka_daftar_bab");
+      });
+
+      document.getElementById("btn-ke-rekap").addEventListener("click", () => {
+        showPage("page-rekap");
+        kirimKeSpreadsheet("buka_rekap_skor");
+      });
+
+      document.getElementById("btn-lihat-skor-bab").addEventListener("click", () => {
+        showPage("page-rekap");
+      });
+
+      document.getElementById("btn-kembali-bab").addEventListener("click", () => {
+        showPage("page-bab");
+      });
+
+      document.getElementById("btn-furigana").addEventListener("click", async () => {
+        appData.furigana = !appData.furigana;
+        renderFurigana();
+        await kirimKeSpreadsheet("toggle_furigana");
+      });
+
+      document.querySelectorAll(".mode-btn").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          appData.modeLatihan = btn.dataset.mode;
+          renderModes();
+          await kirimKeSpreadsheet("pilih_mode");
+        });
+      });
+
+      document.getElementById("skor-input").addEventListener("change", (e) => {
+        const val = Math.max(0, Math.min(100, Number(e.target.value) || 0));
+        e.target.value = val;
+        appData.skorBab[appData.babAktif] = val;
+        kirimKeSpreadsheet("update_skor_bab_" + appData.babAktif);
+      });
+
+      document.getElementById("btn-simpan-keluar").addEventListener("click", async () => {
+        const val = Math.max(0, Math.min(100, Number(document.getElementById("skor-input").value) || 0));
+        appData.skorBab[appData.babAktif] = val;
+        await kirimKeSpreadsheet("simpan_keluar_bab_" + appData.babAktif);
+        showPage("page-profil");
+      });
+
+      document.getElementById("btn-simpan-skor").addEventListener("click", async () => {
+        const val = Math.max(0, Math.min(100, Number(document.getElementById("skor-input").value) || 0));
+        appData.skorBab[appData.babAktif] = val;
+        await kirimKeSpreadsheet("simpan_lihat_skor_bab_" + appData.babAktif);
+        showPage("page-rekap");
+      });
+    }
+
+    init();
+  </script>
+</body>
+</html>
